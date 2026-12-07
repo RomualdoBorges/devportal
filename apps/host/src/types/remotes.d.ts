@@ -25,3 +25,17 @@ declare module "remote_dashboard/DashboardRoutes" {
 
   export default DashboardRoutes;
 }
+
+/**
+ * Declara o módulo remoto de Relatórios.
+ *
+ * Permite importar ReportsRoutes com React.lazy,
+ * mantendo a tipagem do TypeScript.
+ */
+declare module "remote_reports/ReportsRoutes" {
+  import type { ComponentType } from "react";
+
+  const ReportsRoutes: ComponentType;
+
+  export default ReportsRoutes;
+}

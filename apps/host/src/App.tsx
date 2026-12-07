@@ -10,6 +10,8 @@ const UsersRoutes = lazy(() => import("remote_users/UsersRoutes"));
 
 const DashboardRoutes = lazy(() => import("remote_dashboard/DashboardRoutes"));
 
+const ReportsRoutes = lazy(() => import("remote_reports/ReportsRoutes"));
+
 /**
  * Página inicial pertencente ao Host.
  *
@@ -42,6 +44,13 @@ function HomePage() {
             onClick={() => navigate("/dashboard")}>
             Acessar Dashboard
           </Button>
+
+          <Button
+            variant="primary"
+            size="md"
+            onClick={() => navigate("/relatorios")}>
+            Acessar Relatórios
+          </Button>
         </div>
       </Card>
     </section>
@@ -66,6 +75,7 @@ export default function App() {
           <Link to="/">Início</Link>
           <Link to="/usuarios">Usuários</Link>
           <Link to="/dashboard">Dashboard</Link>
+          <Link to="/relatorios">Relatórios</Link>
         </nav>
       </header>
 
@@ -82,6 +92,8 @@ export default function App() {
           <Route path="/usuarios/*" element={<UsersRoutes />} />
 
           <Route path="/dashboard/*" element={<DashboardRoutes />} />
+
+          <Route path="/relatorios/*" element={<ReportsRoutes />} />
         </Routes>
       </Suspense>
     </main>
