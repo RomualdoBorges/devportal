@@ -1,0 +1,100 @@
+# Identificação do projeto Docker Compose.
+name: devportal
+
+services:
+  # ==========================================
+  # HOST - APLICAÇÃO PRINCIPAL
+  # ==========================================
+  host:
+    container_name: devportal-host
+    image: devportal/host:local
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: host
+        VITE_REMOTE_USERS_URL: http://localhost:3001
+        VITE_REMOTE_DASHBOARD_URL: http://localhost:3002
+        VITE_REMOTE_REPORTS_URL: http://localhost:3003
+
+    ports:
+      - "3000:80"
+
+    restart: unless-stopped
+
+    networks:
+      - devportal-network
+
+  # ==========================================
+  # REMOTE - USUÁRIOS
+  # ==========================================
+  remote-users:
+    container_name: devportal-users
+    image: devportal/remote-users:local
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: remote-users
+        VITE_REMOTE_USERS_URL: http://localhost:3001
+
+    ports:
+      - "3001:80"
+
+    restart: unless-stopped
+
+    networks:
+      - devportal-network
+
+  # ==========================================
+  # REMOTE - DASHBOARD
+  # ==========================================
+  remote-dashboard:
+    container_name: devportal-dashboard
+    image: devportal/remote-dashboard:local
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: remote-dashboard
+        VITE_REMOTE_DASHBOARD_URL: http://localhost:3002
+
+    ports:
+      - "3002:80"
+
+    restart: unless-stopped
+
+    networks:
+      - devportal-network
+
+  # ==========================================
+  # REMOTE - RELATÓRIOS
+  # ==========================================
+  remote-reports:
+    container_name: devportal-reports
+    image: devportal/remote-reports:local
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: remote-reports
+        VITE_REMOTE_REPORTS_URL: http://localhost:3003
+
+    ports:
+      - "3003:80"
+
+    restart: unless-stopped
+
+    networks:
+      - devportal-network
+
+# ==========================================
+# REDE DO PROJETO
+# ==========================================
+networks:
+  devportal-network:
+    driver: bridge
