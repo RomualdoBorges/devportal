@@ -35,6 +35,13 @@ export default defineConfig({
           name: "remote_dashboard",
           entry: "http://localhost:3002/remoteEntry.js",
         },
+
+        // Microfrontend de relatórios e exportação de dados.
+        remote_reports: {
+          type: "module",
+          name: "remote_reports",
+          entry: "http://localhost:3003/remoteEntry.js",
+        },
       },
 
       /**
