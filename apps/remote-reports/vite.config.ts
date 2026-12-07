@@ -1,57 +1,85 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import { federation } from "@module-federation/vite";
 
 /**
  * Configuração do microfrontend de Relatórios.
  *
- * Pode funcionar independentemente na porta 3003
- * ou ser carregado pelo Host via Module Federation.
+ * Pode ser executado independentemente ou consumido
+ * pelo Host por meio do Module Federation.
+ *
+ * Suporta ambientes de desenvolvimento e produção.
  */
-export default defineConfig({
-  plugins: [
-    react(),
+export default defineConfig(({ mode }) => {
+  // Carrega as variáveis de ambiente do Vite.
+  const env = loadEnv(mode, process.cwd(), "VITE_");
 
-    federation({
-      name: "remote_reports",
-      filename: "remoteEntry.js",
+  // Endereço público do microfrontend.
+  const remoteUrl = env.VITE_REMOTE_REPORTS_URL || "http://localhost:3003";
 
-      /**
-       * Expõe as rotas internas para o Host.
-       */
-      exposes: {
-        "./ReportsRoutes": "./src/ReportsRoutes.tsx",
-      },
+  return {
+    /**
+     * Define a URL base dos arquivos gerados.
+     *
+     * Em produção, os recursos devem ser carregados
+     * a partir do endereço público do Remote.
+     */
+    base: mode === "production" ? `${remoteUrl}/` : "/",
 
-      dts: false,
+    plugins: [
+      react(),
 
-      /**
-       * Compartilha dependências para evitar
-       * múltiplas instâncias do React e do Router.
-       */
-      shared: {
-        react: { singleton: true },
-        "react-dom": { singleton: true },
-        "react-router": { singleton: true },
-        "react-router-dom": { singleton: true },
-      },
-    }),
-  ],
+      federation({
+        // Identificador do microfrontend.
+        name: "remote_reports",
 
-  server: {
-    port: 3003,
-    strictPort: true,
-    host: "0.0.0.0",
-    origin: "http://localhost:3003",
-  },
+        // Arquivo de entrada consumido pelo Host.
+        filename: "remoteEntry.js",
 
-  preview: {
-    port: 3003,
-    strictPort: true,
-    host: "0.0.0.0",
-  },
+        /**
+         * Expõe o componente responsável pelas
+         * rotas internas de Relatórios.
+         */
+        exposes: {
+          "./ReportsRoutes": "./src/ReportsRoutes.tsx",
+        },
 
-  build: {
-    target: "esnext",
-  },
+        // Mantém a validação TypeScript pelo tsc -b.
+        dts: false,
+
+        /**
+         * Compartilha dependências essenciais com o Host.
+         *
+         * Evita múltiplas instâncias do React e do Router
+         * durante a integração dos microfrontends.
+         */
+        shared: {
+          react: { singleton: true },
+          "react-dom": { singleton: true },
+          "react-router": { singleton: true },
+          "react-router-dom": { singleton: true },
+        },
+      }),
+    ],
+
+    // Servidor de desenvolvimento independente.
+    server: {
+      port: 3003,
+      strictPort: true,
+      host: "0.0.0.0",
+      origin: remoteUrl,
+    },
+
+    // Servidor para visualizar o build de produção.
+    preview: {
+      port: 3003,
+      strictPort: true,
+      host: "0.0.0.0",
+    },
+
+    // Configuração do build de produção.
+    build: {
+      target: "esnext",
+    },
+  };
 });

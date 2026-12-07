@@ -1,0 +1,30 @@
+# Dependências
+**/node_modules
+
+# Arquivos de build
+**/dist
+**/dist-ssr
+
+# Relatórios de testes
+**/coverage
+**/playwright-report
+**/test-results
+
+# Controle de versão
+.git
+
+# Configurações de IDE
+.vscode
+.idea
+
+# Arquivos de log
+**/*.log
+
+# Variáveis de ambiente locais
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Arquivos do sistema operacional
+**/.DS_Store
+**/Thumbs.db
