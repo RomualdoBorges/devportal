@@ -1,421 +1,379 @@
 # DevPortal
 
-Portal corporativo desenvolvido com arquitetura de **microfrontends**, utilizando React, TypeScript, Vite e Module Federation.
+Portal corporativo desenvolvido com arquitetura de microfrontends,
+utilizando React, TypeScript, Vite e Module Federation.
 
-Projeto acadêmico da **Pós-Tech FIAP — Engenharia de Front-end | Fase 2**.
+Projeto acadêmico da Pós-Tech FIAP — Engenharia de Front-end,
+Prova Substitutiva da Fase 2.
 
 ## Sobre o projeto
 
-O DevPortal é uma aplicação que demonstra a composição de interfaces independentes em um único portal corporativo.
+O DevPortal demonstra a integração de aplicações independentes
+em um único portal corporativo.
 
-A arquitetura separa a aplicação principal (**Host**) dos módulos funcionais (**Remotes**), permitindo que cada aplicação tenha seu próprio processo de desenvolvimento, build e execução.
+A solução é composta por uma aplicação principal (Host) e três
+microfrontends (Remotes), responsáveis pelos módulos de usuários,
+dashboard e relatórios.
 
-O projeto utiliza dados simulados (mocks), sem necessidade de integração com um backend.
+Cada módulo possui componentes, rotas, configurações e processos
+de build próprios, permitindo desenvolvimento e execução independentes.
 
-## Objetivos
+O projeto utiliza dados simulados, sem necessidade de backend.
 
-- Implementar uma arquitetura de microfrontends com Module Federation.
-- Integrar aplicações React independentes.
-- Carregar componentes remotos dinamicamente.
-- Organizar o código em um monorepo.
-- Implementar navegação entre módulos com React Router.
-- Aplicar hooks avançados e estratégias de gerenciamento de estado.
-- Validar o Remote Users com testes automatizados já implementados.
-- Avaliar práticas de CI/CD como melhoria opcional futura.
-- Documentar as decisões técnicas e a execução do projeto.
-
-## Tecnologias
-
-| Tecnologia        | Finalidade                                     |
-| ----------------- | ---------------------------------------------- |
-| React 19          | Construção das interfaces                      |
-| TypeScript        | Tipagem estática                               |
-| Vite 8            | Desenvolvimento e build                        |
-| Module Federation | Integração entre microfrontends                |
-| React Router 7    | Navegação do Host e rotas internas dos Remotes |
-| Vitest            | Execução dos testes automatizados              |
-| React Testing Library | Testes de comportamento dos componentes    |
-| jsdom             | Ambiente simulado de navegador para os testes |
-| npm Workspaces    | Gerenciamento do monorepo                      |
-| Git e GitHub      | Versionamento                                  |
-
-## Arquitetura
-
-O DevPortal utiliza uma arquitetura composta por uma aplicação Host e aplicações Remote.
-
-```text
-DevPortal
-│
-├── Host (porta 3000)
-│   ├── Interface principal
-│   ├── Roteamento principal
-│   └── Carregamento dinâmico dos Remotes
-│
-└── Remote Users (porta 3001)
-    ├── Listagem de usuários
-    ├── Cadastro simulado
-    ├── Detalhes de usuários
-    └── Roteamento independente
-```
+## Funcionalidades
 
 ### Host
 
-Responsável por integrar os microfrontends e apresentar a interface principal do portal.
-
-Suas principais responsabilidades são:
-
-- Disponibilizar a página inicial do DevPortal.
-- Gerenciar a navegação principal.
-- Carregar os microfrontends dinamicamente.
-- Compartilhar dependências essenciais com os Remotes.
-
-O Host utiliza React Router 7 e registra a rota `/usuarios/*`, delegando a navegação interna ao Remote Users.
+- Página inicial do portal.
+- Navegação centralizada.
+- Menu lateral responsivo.
+- Carregamento dinâmico dos microfrontends.
+- Identidade visual compartilhada.
 
 ### Remote Users
 
-Microfrontend responsável pelo gerenciamento de usuários.
-
-Atualmente, disponibiliza:
-
-- Listagem de usuários com dados simulados.
-- Busca de usuários por nome ou e-mail.
-- Formulário de cadastro simulado.
-- Visualização dos detalhes de um usuário.
+- Listagem de usuários.
+- Indicadores de usuários ativos e inativos.
+- Pesquisa por nome ou e-mail.
+- Filtro por status.
+- Paginação.
+- Cadastro simulado de usuários.
+- Validação de formulário.
+- Validação de e-mails duplicados.
+- Visualização dos detalhes de usuários.
+- Notificação de cadastro realizado.
 - Tratamento de usuários não encontrados.
-- Navegação interna com React Router 7.
 
-O componente `UsersRoutes` é exposto pelo Module Federation e consumido dinamicamente pelo Host.
+### Remote Dashboard
 
-O Remote também pode ser executado de forma independente, utilizando seu próprio `BrowserRouter`.
+- Indicadores de usuários cadastrados.
+- Total de usuários ativos e inativos.
+- Taxa de atividade.
+- Gráfico de distribuição de usuários por status.
 
-### Integração com Module Federation
+### Remote Reports
 
-O Host acessa o módulo remoto por meio do arquivo `remoteEntry.js`, disponibilizado pelo Remote Users.
+- Relatório de usuários.
+- Indicadores consolidados.
+- Pesquisa e filtros.
+- Paginação.
+- Exportação dos registros filtrados em CSV.
 
-A importação utiliza `React.lazy` e `Suspense` para permitir o carregamento dinâmico do componente remoto.
+## Tecnologias utilizadas
 
-O Host importa o módulo:
+| Tecnologia | Finalidade |
+| --- | --- |
+| React 19 | Construção das interfaces |
+| TypeScript | Tipagem estática |
+| Vite 8 | Desenvolvimento e build |
+| Module Federation | Integração dinâmica dos microfrontends |
+| React Router 7 | Roteamento e navegação |
+| Material UI | Componentes e identidade visual |
+| MUI X Charts | Visualização de indicadores |
+| Emotion | Estilização dos componentes |
+| Fontsource | Disponibilização local da fonte Roboto |
+| Context API | Compartilhamento de estado |
+| Vitest | Testes automatizados |
+| React Testing Library | Testes de comportamento |
+| jsdom | Ambiente simulado de navegador |
+| Oxlint | Análise estática do código |
+| npm Workspaces | Gerenciamento do monorepo |
+| Concurrently | Execução simultânea das aplicações |
+| Docker | Conteinerização |
+| Docker Compose | Orquestração local dos serviços |
+| Nginx | Servidor HTTP de produção |
+| Git e GitHub | Versionamento e colaboração |
 
-```tsx
-const UsersRoutes = lazy(() => import("remote_users/UsersRoutes"));
+## Arquitetura da solução
+
+O DevPortal utiliza uma arquitetura de microfrontends baseada
+em Module Federation.
+
+O Host é responsável pela composição da interface e pela
+navegação principal. Os Remotes são responsáveis pelas
+funcionalidades de seus respectivos domínios.
+
+```mermaid
+flowchart TD
+    U[Navegador] --> H[Host - 3000]
+
+    H -->|Module Federation| RU[Remote Users - 3001]
+    H -->|Module Federation| RD[Remote Dashboard - 3002]
+    H -->|Module Federation| RR[Remote Reports - 3003]
+
+    H --> UI[Design System]
+    RU --> UI
+    RD --> UI
+    RR --> UI
+
+    RU --> M[Mocks compartilhados]
+    RD --> M
+    RR --> M
 ```
 
-O Remote Users expõe o componente em sua configuração do Module Federation:
+Os pacotes compartilhados são utilizados pelas aplicações
+por meio dos npm Workspaces.
 
-```ts
-exposes: {
-  './UsersRoutes': './src/UsersRoutes.tsx',
-},
-```
+Cada aplicação pode ser compilada e executada individualmente.
 
-As dependências React, React DOM, React Router e React Router DOM são compartilhadas como singletons entre as aplicações.
-
-Essa configuração permite reutilizar o contexto de navegação do Host e evita a criação desnecessária de múltiplas instâncias dessas bibliotecas durante a integração.
-
-## Decisões técnicas e benefícios da arquitetura
-
-### Separação entre Host e Remote
-
-O DevPortal utiliza uma arquitetura de microfrontends para separar a aplicação principal dos módulos funcionais.
-
-O Host concentra a navegação principal e a integração dos módulos, enquanto o Remote Users mantém suas próprias páginas, rotas e regras de gerenciamento de usuários.
-
-Essa separação reduz o acoplamento entre as funcionalidades e permite que diferentes equipes desenvolvam e mantenham módulos de forma independente.
-
-### Module Federation
-
-O Module Federation foi escolhido para permitir que o Host consuma componentes de aplicações independentes em tempo de execução.
-
-O Remote Users disponibiliza o componente `UsersRoutes`, permitindo que o Host integre suas funcionalidades sem incorporar diretamente o código-fonte do módulo.
-
-Entre os benefícios estão a modularidade, a possibilidade de evolução independente e a reutilização de funcionalidades entre aplicações.
-
-### Carregamento sob demanda
-
-A integração utiliza `React.lazy` e `Suspense` para carregar o Remote Users quando necessário.
-
-Essa estratégia evita o carregamento antecipado de todas as funcionalidades do portal e permite apresentar uma interface de espera durante a importação do módulo remoto.
-
-### Gerenciamento de estado
-
-A Context API e o `useReducer` foram escolhidos para centralizar o estado dos usuários sem adicionar uma biblioteca externa de gerenciamento global.
-
-Os hooks `useMemo` e `useCallback` são utilizados para memorizar, respectivamente, o resultado da filtragem e a função de cadastro.
-
-Essa abordagem mantém a implementação simples e adequada ao escopo acadêmico do projeto.
-
-### Monorepo com npm Workspaces
-
-O monorepo facilita a organização das aplicações em um único repositório, preservando scripts e configurações independentes para cada workspace.
-
-Essa estrutura também permite evoluir futuramente o pacote `packages/ui` para compartilhar componentes visuais.
-
-### Limitações da implementação
-
-O projeto utiliza dados simulados armazenados em memória, sem backend ou persistência.
-
-Embora a arquitetura permita builds independentes e carregamento remoto, a publicação independente em ambientes de produção não foi implementada nesta etapa.
-
-Os testes automatizados validam os principais comportamentos do Remote Users, mas ainda não incluem testes E2E entre Host e Remote.
-
-## Estrutura do projeto
+### Estrutura do monorepo
 
 ```text
 devportal/
 ├── apps/
 │   ├── host/
-│   │   ├── src/
-│   │   │   ├── types/
-│   │   │   │   └── remotes.d.ts
-│   │   │   ├── App.tsx
-│   │   │   └── main.tsx
-│   │   └── vite.config.ts
-│   │
-│   └── remote-users/
-│       ├── src/
-│       │   ├── contexts/
-│       │   │   ├── UsersContext.tsx
-│       │   │   └── UsersContext.test.tsx
-│       │   ├── mocks/
-│       │   │   └── users.ts
-│       │   ├── pages/
-│       │   │   ├── UsersPage.tsx
-│       │   │   ├── UsersPage.test.tsx
-│       │   │   ├── NewUserPage.tsx
-│       │   │   ├── NewUserPage.test.tsx
-│       │   │   ├── UserDetailsPage.tsx
-│       │   │   └── UserDetailsPage.test.tsx
-│       │   ├── reducers/
-│       │   │   ├── usersReducer.ts
-│       │   │   └── usersReducer.test.ts
-│       │   ├── UsersRoutes.tsx
-│       │   ├── App.tsx
-│       │   └── main.tsx
-│       └── vite.config.ts
-│
+│   ├── remote-users/
+│   ├── remote-dashboard/
+│   └── remote-reports/
 ├── packages/
-│   └── ui/
-│
+│   ├── ui/
+│   └── mocks/
+├── docker/
+│   └── nginx/
+├── Dockerfile
 ├── package.json
 ├── package-lock.json
 └── README.md
 ```
 
-A pasta `packages/ui` está reservada para componentes compartilhados entre as aplicações.
+### Responsabilidades das aplicações
 
-## Roteamento e navegação
+| Aplicação | Responsabilidade | Porta |
+| --- | --- | --- |
+| Host | Composição e navegação principal | 3000 |
+| Remote Users | Gerenciamento de usuários | 3001 |
+| Remote Dashboard | Indicadores e gráficos | 3002 |
+| Remote Reports | Relatórios e exportação | 3003 |
 
-O DevPortal utiliza React Router 7 para organizar a navegação entre o Host e os microfrontends.
+### Pacotes compartilhados
 
-### Rotas disponíveis
+| Pacote | Responsabilidade |
+| --- | --- |
+| @devportal/ui | Tema, identidade visual e componentes reutilizáveis |
+| @devportal/mocks | Base inicial de dados simulados |
 
-| Rota             | Aplicação    | Descrição                |
-| ---------------- | ------------ | ------------------------ |
-| `/`              | Host         | Página inicial do portal |
-| `/usuarios`      | Remote Users | Listagem de usuários     |
-| `/usuarios/novo` | Remote Users | Cadastro simulado        |
-| `/usuarios/:id`  | Remote Users | Detalhes do usuário      |
+## Module Federation
 
-### Roteamento do Host
+O Module Federation permite que o Host carregue módulos
+disponibilizados pelos Remotes em tempo de execução.
 
-O Host utiliza `BrowserRouter` para fornecer o contexto de navegação principal.
+Cada Remote disponibiliza seu próprio arquivo remoteEntry.js.
 
-A rota `/usuarios/*` carrega dinamicamente o componente `UsersRoutes` do Remote Users.
+| Remote | Módulo exposto |
+| --- | --- |
+| Users | UsersRoutes |
+| Dashboard | DashboardRoutes |
+| Reports | ReportsRoutes |
 
-O caractere `*` permite que o Remote gerencie suas próprias subrotas.
+Os módulos são consumidos dinamicamente pelo Host.
 
-### Roteamento do Remote Users
+A integração utiliza React.lazy e Suspense para realizar
+o carregamento sob demanda.
 
-O componente `UsersRoutes` centraliza as rotas internas do microfrontend.
-
-```tsx
-<Routes>
-  <Route index element={<UsersPage />} />
-  <Route path="novo" element={<NewUserPage />} />
-  <Route path=":id" element={<UserDetailsPage />} />
-</Routes>
-```
-
-As páginas utilizam links relativos para permitir a navegação tanto no Host quanto na execução independente.
-
-### Execução independente
-
-O Remote Users possui seu próprio ponto de entrada e pode funcionar sem o Host.
-
-Nesse modo, utiliza:
+Exemplo:
 
 ```tsx
-<BrowserRouter basename="/usuarios">
-  <App />
-</BrowserRouter>
+const UsersRoutes = lazy(
+  () => import("remote_users/UsersRoutes")
+);
 ```
 
-O `basename` define o prefixo das URLs do Remote independente.
+As dependências essenciais, incluindo React, React DOM,
+React Router, Material UI e Emotion, são configuradas
+para compartilhamento entre as aplicações.
 
-Quando integrado ao Host, apenas `UsersRoutes` é carregado pelo Module Federation, reutilizando o contexto de navegação da aplicação principal.
+O compartilhamento como singleton contribui para a
+compatibilidade dos contextos utilizados durante a integração.
 
-Dessa forma, não é necessário criar outro `BrowserRouter` dentro do Host.
+## Roteamento
 
-## Dados simulados
+O Host utiliza React Router para gerenciar a navegação principal.
 
-O Remote Users utiliza dados simulados definidos em:
+Cada Remote mantém suas próprias rotas internas.
 
-`apps/remote-users/src/mocks/users.ts`
+### Rotas integradas ao Host
 
-Atualmente, existem três usuários para demonstração:
+| Rota | Funcionalidade |
+| --- | --- |
+| / | Página inicial |
+| /dashboard | Dashboard |
+| /usuarios | Listagem de usuários |
+| /usuarios/novo | Cadastro de usuário |
+| /usuarios/:id | Detalhes do usuário |
+| /relatorios | Relatórios |
 
-- Ana Silva.
-- Carlos Souza.
-- Mariana Costa.
+Os Remotes também possuem pontos de entrada independentes,
+permitindo sua execução sem o Host.
 
-O formulário de cadastro utiliza estado local com `useState`, inputs controlados e validação HTML.
-
-O envio adiciona o novo usuário ao estado compartilhado em memória:
-
-- Nenhuma requisição HTTP é realizada.
-- A listagem é atualizada com os usuários cadastrados.
-- Os dados não são persistidos e são perdidos ao atualizar a página ou desmontar o microfrontend.
+Quando integrados, reutilizam o contexto de navegação do Host,
+evitando a criação de roteadores aninhados desnecessários.
 
 ## Gerenciamento de estado
 
-O Remote Users utiliza a Context API e hooks do React 19
-para compartilhar e atualizar os dados dos usuários.
+O Remote Users utiliza Context API e hooks do React para
+centralizar e atualizar os dados dos usuários.
 
 ### useReducer
 
-O `usersReducer` centraliza as alterações na lista de usuários.
-
-Atualmente, implementa a ação `ADD_USER`, responsável por
-adicionar um novo usuário sem modificar o estado anterior.
+Centraliza as alterações de estado e permite adicionar usuários
+sem modificar diretamente o estado anterior.
 
 ### useContext
 
-O `UsersContext` disponibiliza o estado compartilhado
-para as páginas do Remote Users.
-
-O hook personalizado `useUsers()` permite acessar:
-
-- `users`: lista atualizada de usuários.
-- `addUser`: função para cadastrar um usuário.
-
-O `UsersProvider` envolve as rotas do microfrontend,
-funcionando tanto na execução independente quanto
-na integração com o Host.
+Disponibiliza o estado compartilhado para os componentes
+e páginas do Remote Users.
 
 ### useMemo
 
-A página `UsersPage` utiliza `useMemo` para memorizar
-o resultado da filtragem de usuários.
-
-A busca permite localizar usuários pelo nome ou e-mail,
-sem diferenciar letras maiúsculas e minúsculas.
-
-A lista filtrada é recalculada quando os usuários
-ou o texto pesquisado são alterados.
+Memoriza resultados derivados do estado, como a filtragem
+de usuários, evitando cálculos desnecessários.
 
 ### useCallback
 
-O `UsersProvider` utiliza `useCallback` para manter
-estável a referência da função `addUser` entre
-renderizações.
+Mantém referências estáveis de funções, como a função
+responsável pelo cadastro de usuários.
 
-### Persistência dos dados
+### useState
 
-O gerenciamento de estado ocorre exclusivamente em memória.
+Gerencia estados locais, incluindo formulários, filtros,
+paginação e interações da interface.
 
-Os usuários cadastrados permanecem disponíveis durante
-a navegação pelo módulo, mas são perdidos ao atualizar
-a página ou desmontar o microfrontend.
+A combinação desses recursos permite implementar o
+gerenciamento de estado sem adicionar bibliotecas externas
+desnecessárias ao escopo do projeto.
 
-Não há integração com backend ou armazenamento persistente.
+## Dados simulados
+
+Os microfrontends utilizam uma base inicial compartilhada
+por meio do pacote @devportal/mocks.
+
+A base contém oito usuários fictícios:
+
+- Seis usuários ativos.
+- Dois usuários inativos.
+- Taxa inicial de atividade de 75%.
+
+Cada aplicação recebe sua própria cópia dos dados,
+preservando a autonomia dos módulos.
+
+O cadastro realizado no Remote Users atualiza seu estado
+em memória durante a sessão do módulo.
+
+Não existe backend, banco de dados ou sincronização em
+tempo real entre os microfrontends.
+
+Os dados cadastrados não são persistidos após a atualização
+da página ou desmontagem do provedor de estado.
+
+## Design System
+
+O pacote @devportal/ui centraliza a identidade visual
+das aplicações.
+
+Entre os recursos compartilhados estão:
+
+- Tema do Material UI.
+- Paleta de cores.
+- Tipografia.
+- Espaçamentos.
+- Estilos globais.
+- Logotipo.
+- Botões.
+- Cards.
+- Inputs.
+- Badges.
+- Tabelas.
+
+A fonte Roboto é disponibilizada localmente por meio
+do Fontsource, utilizando o conjunto de caracteres Latin.
+
+A otimização reduziu de 80 para 10 a quantidade de arquivos
+de fontes gerados por aplicação, uma redução de 87,5%.
 
 ## Pré-requisitos
+
+Para execução local:
 
 - Node.js 22.
 - npm 10 ou superior.
 - Git.
+
+Para execução conteinerizada:
+
+- Docker.
+- Docker Compose.
 
 ## Instalação
 
 Clone o repositório:
 
 ```bash
-git clone git@github.com:RomualdoBorges/devportal.git
+git clone https://github.com/RomualdoBorges/devportal.git
 cd devportal
 ```
 
 Instale as dependências:
 
 ```bash
-npm install
+npm ci
 ```
 
-O projeto utiliza npm Workspaces para gerenciar as dependências das aplicações.
+O npm Workspaces gerencia as dependências das aplicações
+e dos pacotes compartilhados.
 
-## Execução local
+## Execução em desenvolvimento
 
-A integração foi validada utilizando o build do Remote Users e o servidor de desenvolvimento do Host.
-
-### Terminal 1 — Remote Users
-
-Primeiro, gere o build:
+Para iniciar todas as aplicações simultaneamente:
 
 ```bash
-npm run build -w apps/remote-users
+npm run dev:all
 ```
 
-Depois, execute:
-
-```bash
-npm run preview -w apps/remote-users
-```
-
-O Remote Users estará disponível de forma independente em:
-
-http://localhost:3001/usuarios
-
-O arquivo do Module Federation estará disponível em:
-
-http://localhost:3001/remoteEntry.js
-
-### Terminal 2 — Host
-
-Em outro terminal, execute:
-
-```bash
-npm run dev -w apps/host
-```
-
-O Host estará disponível em:
+Acesse o portal:
 
 http://localhost:3000
 
-Acesse a página inicial e utilize o menu **Usuários** para carregar o microfrontend.
+### Execução individual
 
-### Testando a navegação
+Cada aplicação pode ser iniciada separadamente.
 
-Com as duas aplicações em execução, acesse:
+Host:
 
-| Endereço                              | Resultado esperado     |
-| ------------------------------------- | ---------------------- |
-| `http://localhost:3000`               | Página inicial do Host |
-| `http://localhost:3000/usuarios`      | Listagem de usuários   |
-| `http://localhost:3000/usuarios/novo` | Formulário de cadastro |
-| `http://localhost:3000/usuarios/1`    | Detalhes de Ana Silva  |
+```bash
+npm run dev --workspace=host
+```
 
-Para testar o Remote independentemente:
+Remote Users:
 
-| Endereço                              | Resultado esperado       |
-| ------------------------------------- | ------------------------ |
-| `http://localhost:3001/usuarios`      | Listagem de usuários     |
-| `http://localhost:3001/usuarios/novo` | Formulário de cadastro   |
-| `http://localhost:3001/usuarios/2`    | Detalhes de Carlos Souza |
+```bash
+npm run dev --workspace=remote-users
+```
 
-A navegação pode ser realizada sem recarregar a aplicação inteira.
+Remote Dashboard:
 
-As rotas também podem ser acessadas diretamente pelo navegador.
+```bash
+npm run dev --workspace=remote-dashboard
+```
 
-## Build
+Remote Reports:
+
+```bash
+npm run dev --workspace=remote-reports
+```
+
+Para utilizar o Host com todos os módulos disponíveis,
+os respectivos Remotes devem estar em execução.
+
+### Endereços independentes
+
+| Aplicação | Endereço |
+| --- | --- |
+| Host | http://localhost:3000 |
+| Users | http://localhost:3001/usuarios |
+| Dashboard | http://localhost:3002/dashboard |
+| Reports | http://localhost:3003/relatorios |
+
+## Build de produção
 
 Para gerar o build de todas as aplicações:
 
@@ -423,96 +381,346 @@ Para gerar o build de todas as aplicações:
 npm run build
 ```
 
-Para gerar o build de uma aplicação específica:
+Para gerar builds independentes:
 
 ```bash
-npm run build -w apps/host
-npm run build -w apps/remote-users
+npm run build --workspace=host
+npm run build --workspace=remote-users
+npm run build --workspace=remote-dashboard
+npm run build --workspace=remote-reports
 ```
 
-Os builds utilizam TypeScript para verificação de tipos e Vite para gerar os arquivos de produção.
+Os builds utilizam TypeScript para verificação de tipos
+e Vite para geração dos arquivos de produção.
 
-## Testes automatizados
+Cada aplicação possui seu próprio diretório dist.
 
-O DevPortal utiliza **Vitest** e **React Testing Library** para validar o comportamento do microfrontend Remote Users.
+## Execução com Docker
 
-Os testes são executados em um ambiente simulado com **jsdom**, sem necessidade de iniciar o Host, o Remote ou um backend.
+O projeto utiliza Docker e Docker Compose para simular
+um ambiente de produção.
 
-### Executar os testes
+As imagens utilizam uma estratégia de build em múltiplos
+estágios:
+
+1. Node.js para instalação das dependências e compilação.
+2. Nginx para disponibilização dos arquivos estáticos.
+
+Cada aplicação possui sua própria imagem e container.
+
+### Iniciar o ambiente
+
+Encerre os servidores de desenvolvimento antes de iniciar
+o Docker, pois ambos utilizam as mesmas portas.
 
 Na raiz do projeto:
 
 ```bash
-npm run test -w apps/remote-users
+docker compose up -d --build
 ```
 
-Para executar os testes automaticamente durante o desenvolvimento:
+Verifique os containers:
 
 ```bash
-npm run test:watch -w apps/remote-users
+docker compose ps
 ```
 
-### Cenários testados
+Acesse:
 
-| Módulo          | Testes | Funcionalidades                                                        |
-| --------------- | ------ | ---------------------------------------------------------------------- |
-| usersReducer    | 4      | Cadastro, preservação de usuários, imutabilidade e ações desconhecidas |
-| UsersContext    | 2      | Estado inicial e atualização do estado compartilhado                   |
-| UsersPage       | 4      | Listagem, busca por nome, busca por e-mail e limpeza da busca          |
-| NewUserPage     | 3      | Formulário, cadastro e navegação                                       |
-| UserDetailsPage | 3      | Detalhes, usuário inexistente e retorno à listagem                     |
-| **Total**       | **16** | **Todos aprovados na última execução**                                 |
+http://localhost:3000
 
-Os testes verificam o comportamento dos componentes e suas interações com o estado compartilhado e o React Router.
+### Arquitetura Docker
 
-A aplicação utiliza dados simulados em memória, sem integração com um backend real.
+```mermaid
+flowchart TD
+    B[Navegador]
 
-## Estado atual
+    subgraph Docker Compose
+        H[Host - Nginx]
+        U[Users - Nginx]
+        D[Dashboard - Nginx]
+        R[Reports - Nginx]
+    end
 
-- [x] Monorepo configurado.
-- [x] Host criado com React e TypeScript.
-- [x] Remote Users criado com React e TypeScript.
-- [x] Module Federation configurado.
-- [x] Carregamento dinâmico do Remote validado.
-- [x] Builds do Host e do Remote validados.
-- [x] Repositório Git configurado.
-- [x] Navegação do Host com React Router 7.
-- [x] Rotas internas do Remote Users.
-- [x] Execução independente do Remote Users.
-- [x] Compartilhamento de dependências entre Host e Remote.
-- [x] Cadastro simulado e detalhes de usuários.
-- [x] Hooks avançados e gerenciamento de estado.
-- [x] Testes automatizados (Vitest + React Testing Library).
-- [ ] Documentação final e vídeo de demonstração.
-
-### Melhorias opcionais futuras
-
-- [ ] Testes E2E com Playwright.
-- [ ] Docker.
-- [ ] CI/CD.
-
-## Desenvolvimento
-
-O projeto utiliza branches de funcionalidades e Pull Requests.
-
-- `main`: versão estável.
-- `develop`: integração das funcionalidades.
-- `feat/*`: desenvolvimento de funcionalidades.
-- `docs/*`: documentação.
-- `fix/*`: correções.
-
-As funcionalidades são integradas à `develop` por meio de Pull Requests.
-
-Os commits seguem o padrão Conventional Commits, com descrições em português.
-
-Exemplos:
-
-```text
-feat: implementa roteamento do host e navegação do remote users
-fix: corrige navegação interna do microfrontend de usuários
-docs: atualiza documentação da arquitetura
+    B -->|3000| H
+    B -->|3001| U
+    B -->|3002| D
+    B -->|3003| R
 ```
 
-## Licença
+Os containers disponibilizam as aplicações individualmente.
+
+O Nginx é configurado para atender as rotas da SPA,
+permitindo acessar diretamente as páginas internas.
+
+### Health checks
+
+Cada aplicação disponibiliza o endpoint /health.
+
+```bash
+for port in 3000 3001 3002 3003
+do
+  echo "Porta $port:"
+  curl -fsS "http://localhost:$port/health"
+  echo
+done
+```
+
+O resultado esperado é healthy para os quatro serviços.
+
+### Verificação do Module Federation
+
+```bash
+for port in 3001 3002 3003
+do
+  curl -s -o /dev/null \
+    -w "Remote $port: HTTP %{http_code}\n" \
+    "http://localhost:$port/remoteEntry.js"
+done
+```
+
+O resultado esperado é HTTP 200 para os três Remotes.
+
+### Build individual com Docker
+
+```bash
+docker compose build host
+docker compose build remote-users
+docker compose build remote-dashboard
+docker compose build remote-reports
+```
+
+### Visualizar logs
+
+```bash
+docker compose logs -f
+```
+
+### Encerrar o ambiente
+
+```bash
+docker compose down
+```
+
+## Testes automatizados
+
+O projeto utiliza Vitest e React Testing Library
+para validar componentes, regras de negócio,
+gerenciamento de estado e interações.
+
+### Executar todos os testes
+
+```bash
+npm run test
+```
+
+### Executar testes individualmente
+
+```bash
+npm run test --workspace=remote-users
+npm run test --workspace=remote-dashboard
+npm run test --workspace=remote-reports
+npm run test --workspace=@devportal/ui
+npm run test --workspace=@devportal/mocks
+```
+
+### Resultado da validação final
+
+| Módulo | Arquivos de teste | Testes aprovados |
+| --- | ---: | ---: |
+| Remote Users | 14 | 110 |
+| Remote Dashboard | 2 | 9 |
+| Remote Reports | 2 | 25 |
+| Design System | 6 | 23 |
+| Mocks compartilhados | 1 | 9 |
+| Total | 25 | 176 |
+
+Todos os 176 testes foram aprovados na última validação.
+
+Entre os cenários testados estão:
+
+- Cadastro e validação de usuários.
+- Gerenciamento de estado e imutabilidade.
+- Pesquisa, filtros e paginação.
+- Navegação e detalhes de usuários.
+- Indicadores do dashboard.
+- Relatórios e exportação CSV.
+- Componentes do Design System.
+- Consistência e isolamento dos dados simulados.
+
+## Qualidade de código
+
+### Análise estática
+
+```bash
+npm run lint --workspaces --if-present
+```
+
+### Auditoria de dependências
+
+```bash
+npm audit
+```
+
+### Validação completa
+
+```bash
+npm run test && \
+npm run lint --workspaces --if-present && \
+npm run build && \
+npm audit
+```
+
+Na última validação:
+
+- 176 testes aprovados.
+- 25 arquivos de teste aprovados.
+- Quatro builds de produção concluídos.
+- Nenhum erro ou aviso de lint nas aplicações.
+- Nenhuma vulnerabilidade identificada pelo npm audit.
+- Quatro containers saudáveis.
+- Três arquivos remoteEntry.js disponíveis com HTTP 200.
+- Integração e execução independente validadas no navegador.
+
+## Decisões técnicas
+
+### Microfrontends com Module Federation
+
+A arquitetura foi escolhida para permitir que diferentes
+equipes desenvolvam módulos funcionais independentes,
+integrados em um portal corporativo.
+
+O Module Federation permite consumir funcionalidades
+remotas em tempo de execução, sem incorporar diretamente
+todo o código-fonte dos Remotes ao Host.
+
+### Monorepo
+
+O npm Workspaces facilita o gerenciamento das aplicações
+e dos pacotes compartilhados em um único repositório.
+
+Cada aplicação mantém suas próprias configurações,
+dependências declaradas e scripts de execução.
+
+### Carregamento sob demanda
+
+React.lazy e Suspense permitem carregar os módulos
+remotos conforme a necessidade de navegação.
+
+Essa estratégia contribui para evitar o carregamento
+antecipado de funcionalidades que ainda não foram acessadas.
+
+### Gerenciamento de estado nativo
+
+Context API e useReducer foram escolhidos por atenderem
+às necessidades de gerenciamento de estado do projeto,
+sem introduzir complexidade adicional.
+
+### Design System compartilhado
+
+A centralização do tema e dos componentes promove
+consistência visual, reutilização e manutenção simplificada.
+
+### Mocks compartilhados
+
+A base inicial compartilhada garante consistência
+dos dados demonstrados nos diferentes módulos.
+
+Cada Remote mantém autonomia sobre seu estado local.
+
+### Docker e Nginx
+
+A conteinerização permite reproduzir um ambiente
+de produção local e executar cada microfrontend
+como um serviço independente.
+
+O Nginx disponibiliza os arquivos estáticos gerados
+pelos builds de produção.
+
+## Benefícios da arquitetura adotada
+
+- Separação de responsabilidades por domínio.
+- Autonomia de desenvolvimento dos módulos.
+- Builds independentes.
+- Possibilidade de publicação independente.
+- Evolução incremental das funcionalidades.
+- Reutilização de componentes e dependências.
+- Consistência visual entre aplicações.
+- Carregamento dinâmico de funcionalidades.
+- Facilidade de manutenção.
+- Possibilidade de distribuição do trabalho entre squads.
+
+A arquitetura também apresenta desafios, como a
+necessidade de controlar versões de dependências
+compartilhadas, contratos de integração e disponibilidade
+dos módulos remotos.
+
+## Atendimento aos requisitos da FIAP
+
+| Requisito | Implementação |
+| --- | --- |
+| Host principal | Aplicação Host |
+| Pelo menos um Remote | Três Remotes |
+| Module Federation | Integração dinâmica |
+| Rotas isoladas | React Router |
+| Componentização desacoplada | Aplicações e pacotes independentes |
+| Hooks avançados | useCallback, useMemo, useReducer e useContext |
+| Gerenciamento de estado | Context API e Reducer |
+| Lazy loading | React.lazy e Suspense |
+| Padronização visual | Material UI e Design System |
+| Dados mockados | Pacote de mocks compartilhados |
+| Build independente | Scripts por workspace |
+| Execução simultânea | Concurrently e Docker Compose |
+| Deploy simulado | Docker e Nginx |
+| Documentação | README |
+
+## Limitações e melhorias futuras
+
+O DevPortal possui escopo acadêmico e utiliza dados
+simulados, sem backend ou persistência.
+
+As alterações realizadas no estado de um microfrontend
+não são sincronizadas automaticamente com os demais.
+
+A publicação em uma infraestrutura cloud real não faz
+parte da implementação atual. O ambiente de produção
+é simulado localmente com Docker e Nginx.
+
+Possíveis evoluções:
+
+- Integração com APIs reais.
+- Autenticação e autorização.
+- Persistência de dados.
+- Comunicação de eventos entre microfrontends.
+- Testes E2E com Playwright.
+- Pipeline de CI/CD.
+- Publicação em infraestrutura cloud.
+
+## Versionamento
+
+O desenvolvimento utiliza Git, GitHub, branches
+e Pull Requests.
+
+- main: versão estável.
+- develop: integração das funcionalidades.
+- feat/*: novas funcionalidades.
+- fix/*: correções.
+- refactor/*: refatorações.
+- docs/*: documentação.
+
+Os commits seguem o padrão Conventional Commits,
+com descrições em português.
+
+## Autor
+
+Romualdo Borges dos Santos da Silva
+
+Pós-Tech FIAP — Engenharia de Front-end
+
+Fase 2 — Prova Substitutiva
+
+GitHub: https://github.com/RomualdoBorges
+
+## Finalidade
 
 Projeto desenvolvido para fins acadêmicos e de aprendizado.
