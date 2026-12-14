@@ -47,7 +47,7 @@ describe("UsersContext", () => {
       </UsersProvider>,
     );
 
-    expect(screen.getByTestId("users-count").textContent).toBe("3");
+    expect(screen.getByTestId("users-count").textContent).toBe("8");
 
     expect(screen.getByText("Ana Silva")).toBeTruthy();
     expect(screen.getByText("Carlos Souza")).toBeTruthy();
@@ -63,7 +63,7 @@ describe("UsersContext", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Adicionar usuário" }));
 
-    expect(screen.getByTestId("users-count").textContent).toBe("4");
+    expect(screen.getByTestId("users-count").textContent).toBe("9");
 
     expect(screen.getByText("Usuário Teste")).toBeTruthy();
 

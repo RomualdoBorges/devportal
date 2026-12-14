@@ -1,44 +1,24 @@
-/**
- * Define os possíveis status de um usuário.
- */
-export type UserStatus = "active" | "inactive";
+import { getMockUsers, type MockUser, type UserStatus } from "@devportal/mocks";
+
+export type { UserStatus };
 
 /**
- * Representa um usuário do portal.
+ * Representa um usuário no módulo de gerenciamento.
  *
- * O tipo é compartilhado pelas páginas de listagem,
- * cadastro e detalhes do microfrontend.
+ * Preserva o contrato utilizado pelo contexto,
+ * reducer e formulário de cadastro.
  */
-export interface User {
-  id: number;
-  name: string;
-  email: string;
-  status: UserStatus;
-}
+export type User = Pick<MockUser, "id" | "name" | "email" | "status">;
 
 /**
- * Dados simulados utilizados pelo Remote Users.
- *
- * Os usuários são mantidos no estado compartilhado,
- * sem comunicação com uma API externa.
+ * Converte a base compartilhada para o formato
+ * utilizado pelo Remote Users.
  */
-export const mockUsers: User[] = [
-  {
-    id: 1,
-    name: "Ana Silva",
-    email: "ana@devportal.com",
-    status: "active",
-  },
-  {
-    id: 2,
-    name: "Carlos Souza",
-    email: "carlos@devportal.com",
-    status: "active",
-  },
-  {
-    id: 3,
-    name: "Mariana Costa",
-    email: "mariana@devportal.com",
-    status: "inactive",
-  },
-];
+export const mockUsers: User[] = getMockUsers().map(
+  ({ id, name, email, status }) => ({
+    id,
+    name,
+    email,
+    status,
+  }),
+);

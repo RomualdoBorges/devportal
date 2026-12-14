@@ -1,7 +1,7 @@
+import { getMockUsers } from "@devportal/mocks";
 
 /**
- * Status disponíveis para os usuários
- * exibidos nos relatórios.
+ * Status apresentados nos relatórios.
  */
 export type UserStatus = "Ativo" | "Inativo";
 
@@ -17,69 +17,16 @@ export interface UserReport {
 }
 
 /**
- * Dados simulados para o Remote Reports.
+ * Adapta os usuários da base compartilhada
+ * para o formato utilizado nos relatórios.
  *
- * As datas utilizam o formato ISO (YYYY-MM-DD)
- * para facilitar filtros e ordenação.
- *
- * Futuramente, estes dados poderão ser
- * substituídos por uma API.
+ * Mantém os status em português para apresentação,
+ * filtragem e exportação CSV.
  */
-export const userReports: UserReport[] = [
-  {
-    id: 1,
-    name: "Ana Silva",
-    email: "ana@devportal.com",
-    status: "Ativo",
-    createdAt: "2026-01-15",
-  },
-  {
-    id: 2,
-    name: "Carlos Souza",
-    email: "carlos@devportal.com",
-    status: "Ativo",
-    createdAt: "2026-02-10",
-  },
-  {
-    id: 3,
-    name: "Mariana Costa",
-    email: "mariana@devportal.com",
-    status: "Inativo",
-    createdAt: "2026-03-05",
-  },
-  {
-    id: 4,
-    name: "Pedro Santos",
-    email: "pedro@devportal.com",
-    status: "Ativo",
-    createdAt: "2026-04-20",
-  },
-  {
-    id: 5,
-    name: "Juliana Oliveira",
-    email: "juliana@devportal.com",
-    status: "Ativo",
-    createdAt: "2026-05-12",
-  },
-  {
-    id: 6,
-    name: "Rafael Lima",
-    email: "rafael@devportal.com",
-    status: "Inativo",
-    createdAt: "2026-06-08",
-  },
-  {
-    id: 7,
-    name: "Fernanda Alves",
-    email: "fernanda@devportal.com",
-    status: "Ativo",
-    createdAt: "2026-07-22",
-  },
-  {
-    id: 8,
-    name: "Bruno Ferreira",
-    email: "bruno@devportal.com",
-    status: "Ativo",
-    createdAt: "2026-08-14",
-  },
-];
+export const userReports: UserReport[] = getMockUsers().map((user) => ({
+  id: user.id,
+  name: user.name,
+  email: user.email,
+  status: user.status === "active" ? "Ativo" : "Inativo",
+  createdAt: user.createdAt,
+}));
