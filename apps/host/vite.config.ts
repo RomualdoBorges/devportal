@@ -9,10 +9,8 @@ import { federation } from "@module-federation/vite";
  * conforme o ambiente de desenvolvimento ou produção.
  */
 export default defineConfig(({ mode }) => {
-  // Carrega as variáveis de ambiente do Vite.
   const env = loadEnv(mode, process.cwd(), "VITE_");
 
-  // Endereços dos microfrontends com valores padrão locais.
   const usersUrl = env.VITE_REMOTE_USERS_URL || "http://localhost:3001";
 
   const dashboardUrl = env.VITE_REMOTE_DASHBOARD_URL || "http://localhost:3002";
@@ -26,12 +24,7 @@ export default defineConfig(({ mode }) => {
       federation({
         name: "devportal_host",
 
-        /**
-         * Registro dos microfrontends independentes.
-         *
-         * As URLs podem ser configuradas durante
-         * o build de cada ambiente.
-         */
+        // Registro dos microfrontends independentes.
         remotes: {
           remote_users: {
             type: "module",
@@ -52,15 +45,20 @@ export default defineConfig(({ mode }) => {
           },
         },
 
-        /**
-         * Compartilha as dependências essenciais
-         * entre o Host e os Remotes.
-         */
+        // Dependências compartilhadas em runtime.
         shared: {
           react: { singleton: true },
           "react-dom": { singleton: true },
           "react-router": { singleton: true },
           "react-router-dom": { singleton: true },
+
+          // Material UI.
+          "@mui/material": { singleton: true },
+          "@mui/system": { singleton: true },
+
+          // Motor de estilização do Material UI.
+          "@emotion/react": { singleton: true },
+          "@emotion/styled": { singleton: true },
         },
 
         // Tipos federados declarados manualmente.

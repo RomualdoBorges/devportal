@@ -1,3 +1,7 @@
+// ==========================================
+// COMPONENTES COMPARTILHADOS
+// ==========================================
+
 export { Button } from "./components/Button/Button";
 export type { ButtonProps } from "./components/Button/Button";
 
@@ -12,3 +16,18 @@ export type { BadgeProps, BadgeVariant } from "./components/Badge/Badge";
 
 export { Table } from "./components/Table/Table";
 export type { TableProps, TableColumn } from "./components/Table/Table";
+
+export { Logo } from "./components/Logo/Logo";
+export type { LogoProps, LogoVariant } from "./components/Logo/Logo";
+
+// ==========================================
+// TEMA E IDENTIDADE VISUAL
+// ==========================================
+
+export {
+  devPortalTheme,
+  devPortalColors,
+  DevPortalThemeProvider,
+} from "./theme";
+
+export type { DevPortalThemeProviderProps } from "./theme";

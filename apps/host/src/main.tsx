@@ -1,23 +1,26 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import { DevPortalThemeProvider } from "@devportal/ui";
 
 import App from "./App";
 import "./index.css";
 
 /**
- * O Host controla o roteamento principal do DevPortal.
+ * Ponto de entrada do Host.
  *
- * O BrowserRouter fornece o contexto de navegação
- * para as páginas e para os microfrontends integrados.
+ * O DevPortalThemeProvider disponibiliza o tema
+ * compartilhado do Design System.
  *
- * Os Remotes não devem criar outro BrowserRouter
- * quando executados dentro do Host.
+ * O BrowserRouter controla a navegação principal
+ * e fornece o contexto de roteamento aos microfrontends.
  */
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <DevPortalThemeProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </DevPortalThemeProvider>
   </React.StrictMode>,
 );
