@@ -80,7 +80,7 @@ describe("DashboardRoutes", () => {
     ).toHaveAttribute("aria-valuenow", "25");
   });
 
-  it("exibe o banner de apresentação", () => {
+  it("exibe o título do banner de apresentação", () => {
     renderDashboard();
 
     expect(
@@ -90,7 +90,7 @@ describe("DashboardRoutes", () => {
     ).toBeInTheDocument();
   });
 
-  it("exibe o gráfico comparativo", () => {
+  it("exibe o título do gráfico comparativo", () => {
     renderDashboard();
 
     expect(

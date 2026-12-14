@@ -24,7 +24,6 @@ export default defineConfig(({ mode }) => {
       federation({
         name: "devportal_host",
 
-        // Registro dos microfrontends independentes.
         remotes: {
           remote_users: {
             type: "module",
@@ -52,11 +51,9 @@ export default defineConfig(({ mode }) => {
           "react-router": { singleton: true },
           "react-router-dom": { singleton: true },
 
-          // Material UI.
           "@mui/material": { singleton: true },
           "@mui/system": { singleton: true },
 
-          // Motor de estilização do Material UI.
           "@emotion/react": { singleton: true },
           "@emotion/styled": { singleton: true },
         },

@@ -11,9 +11,6 @@ import { devPortalColors } from "../../theme/theme";
  */
 export type LogoVariant = "light" | "dark";
 
-/**
- * Propriedades do componente Logo.
- */
 export interface LogoProps {
   variant?: LogoVariant;
   compact?: boolean;
@@ -57,7 +54,6 @@ export function Logo({
         flexShrink: 0,
         userSelect: "none",
       }}>
-      {/* Ícone oficial do DevPortal. */}
       <Box
         component="img"
         src={devPortalIcon}
@@ -94,7 +90,6 @@ export function Logo({
             </Box>
           </Typography>
 
-          {/* Slogan da identidade visual. */}
           {showSubtitle && (
             <Typography
               component="span"

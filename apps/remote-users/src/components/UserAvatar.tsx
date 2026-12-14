@@ -1,8 +1,5 @@
 import { Avatar } from "@mui/material";
 
-/**
- * Propriedades do avatar de usuário.
- */
 interface UserAvatarProps {
   name: string;
   size?: number;

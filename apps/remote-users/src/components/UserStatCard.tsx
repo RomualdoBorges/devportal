@@ -1,9 +1,6 @@
 import { Box, Card, CardContent, Typography } from "@mui/material";
 import type { SvgIconComponent } from "@mui/icons-material";
 
-/**
- * Propriedades do card de indicador.
- */
 interface UserStatCardProps {
   title: string;
   value: number;
@@ -49,7 +46,6 @@ export default function UserStatCard({
             pb: 3,
           },
         }}>
-        {/* Ícone do indicador */}
         <Box
           sx={{
             width: 48,
@@ -64,7 +60,6 @@ export default function UserStatCard({
           <Icon aria-hidden="true" sx={{ fontSize: 26 }} />
         </Box>
 
-        {/* Informações do indicador */}
         <Box>
           <Typography
             variant="body2"

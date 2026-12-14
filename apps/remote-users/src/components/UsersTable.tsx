@@ -21,9 +21,6 @@ import type { User } from "../mocks/users";
 import UserAvatar from "./UserAvatar";
 import UserStatusChip from "./UserStatusChip";
 
-/**
- * Propriedades da tabela de usuários.
- */
 interface UsersTableProps {
   users: User[];
 }
@@ -49,7 +46,6 @@ export default function UsersTable({ users }: UsersTableProps) {
           sx={{
             minWidth: 480,
           }}>
-          {/* Cabeçalho da tabela */}
           <TableHead>
             <TableRow
               sx={{
@@ -72,7 +68,6 @@ export default function UsersTable({ users }: UsersTableProps) {
             </TableRow>
           </TableHead>
 
-          {/* Registros dos usuários */}
           <TableBody>
             {users.map((user) => (
               <TableRow
@@ -87,7 +82,6 @@ export default function UsersTable({ users }: UsersTableProps) {
                     py: 2,
                   },
                 }}>
-                {/* Identificação do usuário */}
                 <TableCell component="th" scope="row">
                   <Box
                     sx={{
@@ -131,12 +125,10 @@ export default function UsersTable({ users }: UsersTableProps) {
                   </Box>
                 </TableCell>
 
-                {/* Status do usuário */}
                 <TableCell>
                   <UserStatusChip status={user.status} />
                 </TableCell>
 
-                {/* Acesso aos detalhes */}
                 <TableCell align="right">
                   <Tooltip title="Visualizar detalhes">
                     <IconButton
@@ -162,7 +154,6 @@ export default function UsersTable({ users }: UsersTableProps) {
               </TableRow>
             ))}
 
-            {/* Estado vazio da tabela */}
             {users.length === 0 && (
               <TableRow>
                 <TableCell
@@ -211,7 +202,6 @@ export default function UsersTable({ users }: UsersTableProps) {
         </Table>
       </TableContainer>
 
-      {/* Quantidade de registros apresentados */}
       <Typography
         variant="caption"
         color="text.secondary"

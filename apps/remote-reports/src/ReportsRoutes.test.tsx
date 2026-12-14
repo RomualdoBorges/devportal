@@ -191,7 +191,7 @@ describe("ReportsRoutes", () => {
     ]);
   });
 
-  it("deve exibir o banner de apresentação", () => {
+  it("deve exibir o título do banner de apresentação", () => {
     renderReports();
 
     expect(

@@ -1,10 +1,6 @@
-# Identificação do projeto Docker Compose.
 name: devportal
 
 services:
-  # ==========================================
-  # HOST - APLICAÇÃO PRINCIPAL
-  # ==========================================
   host:
     container_name: devportal-host
     image: devportal/host:local
@@ -26,9 +22,6 @@ services:
     networks:
       - devportal-network
 
-  # ==========================================
-  # REMOTE - USUÁRIOS
-  # ==========================================
   remote-users:
     container_name: devportal-users
     image: devportal/remote-users:local
@@ -48,9 +41,6 @@ services:
     networks:
       - devportal-network
 
-  # ==========================================
-  # REMOTE - DASHBOARD
-  # ==========================================
   remote-dashboard:
     container_name: devportal-dashboard
     image: devportal/remote-dashboard:local
@@ -70,9 +60,6 @@ services:
     networks:
       - devportal-network
 
-  # ==========================================
-  # REMOTE - RELATÓRIOS
-  # ==========================================
   remote-reports:
     container_name: devportal-reports
     image: devportal/remote-reports:local
@@ -92,9 +79,6 @@ services:
     networks:
       - devportal-network
 
-# ==========================================
-# REDE DO PROJETO
-# ==========================================
 networks:
   devportal-network:
     driver: bridge

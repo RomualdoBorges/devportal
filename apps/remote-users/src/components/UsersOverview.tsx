@@ -49,7 +49,6 @@ export default function UsersOverview() {
           md: 3,
         },
       }}>
-      {/* Total de usuários cadastrados */}
       <UserStatCard
         title="Total de usuários"
         value={statistics.total}
@@ -59,7 +58,6 @@ export default function UsersOverview() {
         backgroundColor="#DBEAFE"
       />
 
-      {/* Usuários com status ativo */}
       <UserStatCard
         title="Usuários ativos"
         value={statistics.active}
@@ -69,7 +67,6 @@ export default function UsersOverview() {
         backgroundColor="#D1FAE5"
       />
 
-      {/* Usuários com status inativo */}
       <UserStatCard
         title="Usuários inativos"
         value={statistics.inactive}

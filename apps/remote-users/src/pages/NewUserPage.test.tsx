@@ -17,7 +17,6 @@ import { UsersProvider } from "../contexts/UsersProvider";
 import NewUserPage from "./NewUserPage";
 import UsersPage from "./UsersPage";
 
-// Limpa o DOM depois de cada teste.
 afterEach(() => {
   cleanup();
 });
@@ -58,9 +57,6 @@ function fillForm(name: string, email: string) {
   });
 }
 
-/**
- * Envia o formulário de cadastro.
- */
 function submitForm() {
   fireEvent.click(
     screen.getByRole("button", {
@@ -68,7 +64,6 @@ function submitForm() {
     }),
   );
 }
-
 
 /**
  * Localiza o usuário cadastrado independentemente da paginação.
@@ -85,7 +80,6 @@ function searchRegisteredUser() {
 }
 
 describe("NewUserPage", () => {
-  // Testes de funcionamento básico.
 
   it("deve exibir os campos do formulário", () => {
     renderNewUserPage();
@@ -148,8 +142,6 @@ describe("NewUserPage", () => {
       }),
     ).not.toBeInTheDocument();
   });
-
-  // Testes de validação do formulário.
 
   it("deve apresentar erros quando os campos obrigatórios estiverem vazios", () => {
     renderNewUserPage();
@@ -267,8 +259,6 @@ describe("NewUserPage", () => {
     ).not.toHaveAttribute("aria-invalid", "true");
   });
 
-  // Testes de normalização e navegação.
-
   it("deve normalizar o nome e o e-mail antes de cadastrar", () => {
     renderNewUserPage();
 
@@ -314,8 +304,6 @@ describe("NewUserPage", () => {
       screen.queryByText("Usuário cadastrado com sucesso!"),
     ).not.toBeInTheDocument();
   });
-
-  // Testes de integração da notificação de sucesso.
 
   it("deve apresentar a notificação após um cadastro válido", () => {
     renderNewUserPage();

@@ -1,8 +1,5 @@
 import { TablePagination } from "@mui/material";
 
-/**
- * Propriedades da paginação de usuários.
- */
 interface UsersPaginationProps {
   count: number;
   page: number;

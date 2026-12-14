@@ -38,7 +38,6 @@ export const devPortalColors = {
  * por todas as aplicações do DevPortal.
  */
 export const devPortalTheme = createTheme({
-  // Paleta de cores.
   palette: {
     mode: "light",
 
@@ -82,7 +81,6 @@ export const devPortalTheme = createTheme({
     divider: devPortalColors.border,
   },
 
-  // Tipografia padrão.
   typography: {
     fontFamily: '"Roboto", "Arial", sans-serif',
 
@@ -137,7 +135,6 @@ export const devPortalTheme = createTheme({
   // Unidade de espaçamento: 8 pixels.
   spacing: 8,
 
-  // Arredondamento padrão.
   shape: {
     borderRadius: 12,
   },

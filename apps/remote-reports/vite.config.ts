@@ -25,7 +25,6 @@ export default defineConfig(({ mode }) => {
 
         filename: "remoteEntry.js",
 
-        // Rotas disponibilizadas para o Host.
         exposes: {
           "./ReportsRoutes": "./src/ReportsRoutes.tsx",
         },
@@ -39,11 +38,9 @@ export default defineConfig(({ mode }) => {
           "react-router": { singleton: true },
           "react-router-dom": { singleton: true },
 
-          // Material UI.
           "@mui/material": { singleton: true },
           "@mui/system": { singleton: true },
 
-          // Motor de estilização.
           "@emotion/react": { singleton: true },
           "@emotion/styled": { singleton: true },
         },

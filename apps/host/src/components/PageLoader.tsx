@@ -5,9 +5,6 @@ import {
   Typography,
 } from "@mui/material";
 
-/**
- * Propriedades do componente de carregamento.
- */
 interface PageLoaderProps {
   title?: string;
   description?: string;
@@ -38,7 +35,6 @@ export default function PageLoader({
         p: 3,
         textAlign: "center",
       }}>
-      {/* Indicador circular de carregamento */}
       <CircularProgress
         size={48}
         thickness={4}
@@ -46,7 +42,6 @@ export default function PageLoader({
         aria-hidden="true"
       />
 
-      {/* Título do carregamento */}
       <Typography
         variant="h6"
         color="text.primary"
@@ -57,7 +52,6 @@ export default function PageLoader({
         {title}
       </Typography>
 
-      {/* Mensagem de orientação */}
       <Typography
         variant="body2"
         color="text.secondary"
@@ -67,7 +61,6 @@ export default function PageLoader({
         {description}
       </Typography>
 
-      {/* Indicador linear de progresso indeterminado */}
       <LinearProgress
         color="primary"
         aria-hidden="true"

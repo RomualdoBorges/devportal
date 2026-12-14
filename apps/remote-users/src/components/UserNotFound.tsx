@@ -24,7 +24,6 @@ export default function UserNotFound() {
         maxWidth: 1000,
         mx: "auto",
       }}>
-      {/* Navegação de retorno */}
       <Box>
         <Button
           component={Link}
@@ -38,7 +37,6 @@ export default function UserNotFound() {
         </Button>
       </Box>
 
-      {/* Estado de usuário não encontrado */}
       <Card
         component="section"
         variant="outlined"
@@ -89,7 +87,6 @@ export default function UserNotFound() {
             />
           </Box>
 
-          {/* Identificação visual do estado */}
           <Typography
             component="p"
             sx={{
@@ -129,7 +126,6 @@ export default function UserNotFound() {
             disponíveis.
           </Typography>
 
-          {/* Ação principal */}
           <Button
             component={Link}
             to=".."

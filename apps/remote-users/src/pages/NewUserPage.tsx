@@ -31,17 +31,13 @@ import { validateUser, type UserFormErrors } from "../utils/validateUser";
  * para realizar cadastros simulados, sem requisições HTTP.
  */
 export default function NewUserPage() {
-  // Estados dos campos do formulário.
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
-  // Armazena os erros de validação.
   const [errors, setErrors] = useState<UserFormErrors>({});
 
-  // Acessa o estado compartilhado de usuários.
   const { users, addUser } = useUsers();
 
-  // Permite navegar após o cadastro.
   const navigate = useNavigate();
 
   /**
@@ -98,20 +94,16 @@ export default function NewUserPage() {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    // Executa as regras de validação.
     const validation = validateUser({ name, email }, users);
 
     setErrors(validation);
 
-    // Interrompe o cadastro caso existam erros.
     if (Object.keys(validation).length > 0) {
       return;
     }
 
-    // Gera o próximo identificador disponível.
     const nextId = Math.max(0, ...users.map((user) => user.id)) + 1;
 
-    // Adiciona o usuário com dados normalizados.
     addUser({
       id: nextId,
       name: name.trim(),
@@ -119,7 +111,6 @@ export default function NewUserPage() {
       status: "active",
     });
 
-    // Retorna à listagem com a confirmação do cadastro.
     navigate("..", {
       relative: "path",
       state: {
@@ -138,7 +129,6 @@ export default function NewUserPage() {
         maxWidth: 900,
         mx: "auto",
       }}>
-      {/* Navegação de retorno */}
       <Box>
         <Button
           component={Link}
@@ -153,7 +143,6 @@ export default function NewUserPage() {
         </Button>
       </Box>
 
-      {/* Cabeçalho da página */}
       <Box>
         <Typography
           variant="h4"
@@ -174,7 +163,6 @@ export default function NewUserPage() {
         </Typography>
       </Box>
 
-      {/* Card principal do formulário */}
       <Card
         component="section"
         aria-labelledby="user-form-title"
@@ -196,7 +184,6 @@ export default function NewUserPage() {
               },
             },
           }}>
-          {/* Identificação do formulário */}
           <Box
             sx={{
               display: "flex",
@@ -246,7 +233,6 @@ export default function NewUserPage() {
               flexDirection: "column",
               gap: 3,
             }}>
-            {/* Campo de nome */}
             <TextField
               id="name"
               name="name"
@@ -279,7 +265,6 @@ export default function NewUserPage() {
               }}
             />
 
-            {/* Campo de e-mail */}
             <TextField
               id="email"
               name="email"
@@ -310,7 +295,6 @@ export default function NewUserPage() {
               }}
             />
 
-            {/* Status inicial do usuário */}
             <Box>
               <Typography
                 variant="body2"
@@ -334,7 +318,6 @@ export default function NewUserPage() {
               </Typography>
             </Box>
 
-            {/* Orientação sobre campos obrigatórios */}
             <Alert
               severity="info"
               sx={{
@@ -346,7 +329,6 @@ export default function NewUserPage() {
 
             <Divider />
 
-            {/* Ações do formulário */}
             <Box
               sx={{
                 display: "flex",

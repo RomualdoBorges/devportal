@@ -87,7 +87,6 @@ describe("UserRegistrationSnackbar", () => {
   });
 
   it("deve solicitar o fechamento após seis segundos", () => {
-    // Simula a passagem do tempo.
     vi.useFakeTimers();
 
     const onClose = vi.fn();

@@ -6,7 +6,6 @@ import { describe, expect, it } from "vitest";
 import { Logo } from "./Logo";
 
 describe("Logo", () => {
-  // Valida a apresentação padrão do logo.
   it("deve renderizar o nome DevPortal", () => {
     render(<Logo />);
 
@@ -14,7 +13,6 @@ describe("Logo", () => {
     expect(screen.getByText("Portal")).toBeInTheDocument();
   });
 
-  // Valida o slogan da identidade visual.
   it("deve renderizar o slogan por padrão", () => {
     render(<Logo />);
 
@@ -23,7 +21,6 @@ describe("Logo", () => {
     ).toBeInTheDocument();
   });
 
-  // Valida a apresentação sem slogan.
   it("deve ocultar o slogan quando solicitado", () => {
     render(<Logo showSubtitle={false} />);
 
@@ -32,7 +29,6 @@ describe("Logo", () => {
     ).not.toBeInTheDocument();
   });
 
-  // Valida a apresentação compacta.
   it("deve renderizar apenas o ícone no modo compacto", () => {
     render(<Logo compact />);
 
@@ -46,7 +42,6 @@ describe("Logo", () => {
     ).not.toBeInTheDocument();
   });
 
-  // Valida a apresentação para fundos escuros.
   it("deve renderizar o logo na variante escura", () => {
     render(<Logo variant="dark" />);
 
@@ -55,7 +50,6 @@ describe("Logo", () => {
     });
   });
 
-  // Valida a personalização das dimensões.
   it("deve respeitar o tamanho informado", () => {
     render(<Logo compact size={64} />);
 

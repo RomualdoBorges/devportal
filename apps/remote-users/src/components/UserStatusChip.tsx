@@ -2,9 +2,6 @@ import { Box, Chip } from "@mui/material";
 
 import type { UserStatus } from "../mocks/users";
 
-/**
- * Propriedades do componente de status.
- */
 interface UserStatusChipProps {
   status: UserStatus;
 }

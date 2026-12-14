@@ -47,7 +47,6 @@ describe("UsersDistribution", () => {
   });
 
   /**
-   * Cenário 3:
    * Nenhum usuário cadastrado.
    *
    * Garante que o cálculo não produza NaN

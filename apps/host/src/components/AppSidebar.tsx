@@ -14,9 +14,6 @@ import { Logo } from "@devportal/ui";
 
 import { navigationItems } from "../config/navigation";
 
-/**
- * Propriedades do menu lateral.
- */
 interface AppSidebarProps {
   collapsed?: boolean;
   onNavigate?: () => void;
@@ -55,7 +52,6 @@ export default function AppSidebar({
         overflow: "hidden",
         transition: "width 200ms ease",
       }}>
-      {/* Identidade visual */}
       <Box
         sx={{
           minHeight: 96,
@@ -70,7 +66,6 @@ export default function AppSidebar({
 
       <Divider sx={{ borderColor: "#334155", mx: 2 }} />
 
-      {/* Navegação principal */}
       <Box
         component="nav"
         aria-label="Menu principal"
@@ -165,7 +160,6 @@ export default function AppSidebar({
         </List>
       </Box>
 
-      {/* Rodapé institucional */}
       <Divider sx={{ borderColor: "#334155", mx: 2 }} />
 
       <Box

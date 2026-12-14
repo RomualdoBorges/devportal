@@ -52,7 +52,6 @@ afterEach(() => {
   cleanup();
 });
 
-// Renderiza os indicadores dentro do contexto.
 function renderOverview() {
   return render(
     <UsersProvider>

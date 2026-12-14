@@ -55,7 +55,6 @@ export default function UsersFilters({
         gap: 2,
         mb: 3,
       }}>
-      {/* Pesquisa por nome ou e-mail */}
       <TextField
         id="search-users"
         label="Buscar usuários"
@@ -79,7 +78,6 @@ export default function UsersFilters({
         }}
       />
 
-      {/* Filtro por situação cadastral */}
       <TextField
         id="filter-user-status"
         select
@@ -97,7 +95,6 @@ export default function UsersFilters({
         <MenuItem value="inactive">Inativos</MenuItem>
       </TextField>
 
-      {/* Limpeza dos filtros aplicados */}
       <Button
         variant="outlined"
         color="inherit"

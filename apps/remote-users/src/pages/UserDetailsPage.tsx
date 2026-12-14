@@ -23,9 +23,6 @@ import UserAvatar from "../components/UserAvatar";
 import UserStatusChip from "../components/UserStatusChip";
 import UserNotFound from "../components/UserNotFound";
 
-/**
- * Propriedades de uma informação cadastral.
- */
 interface UserInfoItemProps {
   label: string;
   icon: ReactNode;
@@ -98,14 +95,12 @@ function UserInfoItem({ label, icon, children }: UserInfoItemProps) {
 export default function UserDetailsPage() {
   const { id } = useParams<{ id: string }>();
 
-  // Obtém a lista atualizada do estado compartilhado.
   const { users } = useUsers();
 
   // Busca o usuário, incluindo os cadastrados
   // durante a sessão atual.
   const user = users.find((user) => user.id === Number(id));
 
-  // Apresenta a interface de usuário não encontrado.
   if (!user) {
     return <UserNotFound />;
   }
@@ -120,7 +115,6 @@ export default function UserDetailsPage() {
         maxWidth: 1000,
         mx: "auto",
       }}>
-      {/* Navegação de retorno */}
       <Box>
         <Button
           component={Link}
@@ -132,7 +126,6 @@ export default function UserDetailsPage() {
         </Button>
       </Box>
 
-      {/* Cabeçalho da página */}
       <Box>
         <Typography
           variant="h4"
@@ -149,7 +142,6 @@ export default function UserDetailsPage() {
         </Typography>
       </Box>
 
-      {/* Cartão de perfil */}
       <Card
         component="section"
         variant="outlined"
@@ -157,7 +149,6 @@ export default function UserDetailsPage() {
         sx={{
           overflow: "hidden",
         }}>
-        {/* Banner decorativo do perfil */}
         <Box
           aria-hidden="true"
           sx={{
@@ -203,7 +194,6 @@ export default function UserDetailsPage() {
             },
             pt: 2,
           }}>
-          {/* Identificação principal do usuário */}
           <Box
             sx={{
               display: "flex",
@@ -254,7 +244,6 @@ export default function UserDetailsPage() {
 
           <Divider sx={{ mb: 3 }} />
 
-          {/* Título das informações cadastrais */}
           <Box
             sx={{
               display: "flex",
@@ -288,7 +277,6 @@ export default function UserDetailsPage() {
             </Box>
           </Box>
 
-          {/* Informações do usuário */}
           <Box
             component="dl"
             sx={{
@@ -325,7 +313,6 @@ export default function UserDetailsPage() {
 
           <Divider sx={{ my: 3 }} />
 
-          {/* Mensagem informativa */}
           <Alert severity="info">
             Esta página apresenta as informações cadastrais do usuário na
             plataforma DevPortal.

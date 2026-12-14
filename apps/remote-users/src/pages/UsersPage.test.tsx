@@ -4,14 +4,10 @@ import { MemoryRouter } from "react-router-dom";
 import { UsersProvider } from "../contexts/UsersProvider";
 import UsersPage from "./UsersPage";
 
-// Remove os componentes renderizados após cada teste.
 afterEach(() => {
   cleanup();
 });
 
-// Renderiza a página com as dependências necessárias.
-// UsersProvider disponibiliza o estado compartilhado.
-// MemoryRouter permite testar os links sem um navegador real.
 function renderUsersPage() {
   return render(
     <MemoryRouter initialEntries={["/usuarios"]}>
@@ -23,17 +19,15 @@ function renderUsersPage() {
 }
 
 describe("UsersPage", () => {
-  it("deve exibir os usuários cadastrados inicialmente", () => {
+  it("deve exibir o título e os três primeiros nomes da base inicial", () => {
     renderUsersPage();
 
-    // Verifica o título da página.
     expect(
       screen.getByRole("heading", {
         name: "Gerenciamento de Usuários",
       }),
     ).toBeTruthy();
 
-    // Verifica os usuários carregados do mock.
     expect(screen.getByText("Ana Silva")).toBeTruthy();
     expect(screen.getByText("Carlos Souza")).toBeTruthy();
     expect(screen.getByText("Mariana Costa")).toBeTruthy();
@@ -42,7 +36,6 @@ describe("UsersPage", () => {
   it("deve filtrar usuários pelo nome", () => {
     renderUsersPage();
 
-    // Localiza o campo de busca.
     const searchInput = screen.getByRole("searchbox", {
       name: "Buscar usuários",
     });
@@ -53,7 +46,6 @@ describe("UsersPage", () => {
       target: { value: "Ana Silva" },
     });
 
-    // Apenas Ana Silva deve permanecer na listagem.
     expect(screen.getByText("Ana Silva")).toBeTruthy();
     expect(screen.queryByText("Carlos Souza")).toBeNull();
     expect(screen.queryByText("Mariana Costa")).toBeNull();
@@ -66,9 +58,7 @@ describe("UsersPage", () => {
       name: "Buscar usuários",
     });
 
-    // Busca pelo e-mail de Carlos.
     fireEvent.change(searchInput, {
-      // Pesquisa por um trecho exclusivo do e-mail.
       target: { value: "carlos@devportal.com" },
     });
 
@@ -77,26 +67,23 @@ describe("UsersPage", () => {
     expect(screen.queryByText("Mariana Costa")).toBeNull();
   });
 
-  it("deve exibir todos os usuários ao limpar a busca", () => {
+  it("deve voltar a exibir Ana, Carlos e Mariana ao limpar a busca", () => {
     renderUsersPage();
 
     const searchInput = screen.getByRole("searchbox", {
       name: "Buscar usuários",
     });
 
-    // Primeiro aplica um filtro.
     fireEvent.change(searchInput, {
       target: { value: "Ana" },
     });
 
     expect(screen.queryByText("Carlos Souza")).toBeNull();
 
-    // Depois limpa o campo de busca.
     fireEvent.change(searchInput, {
       target: { value: "" },
     });
 
-    // Todos os usuários devem voltar a aparecer.
     expect(screen.getByText("Ana Silva")).toBeTruthy();
     expect(screen.getByText("Carlos Souza")).toBeTruthy();
     expect(screen.getByText("Mariana Costa")).toBeTruthy();

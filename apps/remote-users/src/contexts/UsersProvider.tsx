@@ -10,9 +10,6 @@ interface UsersProviderProps {
   children: ReactNode;
 }
 
-/**
- * Centraliza e disponibiliza o estado dos usuários.
- */
 export function UsersProvider({ children }: UsersProviderProps) {
   /**
    * Inicializa cada instância do Provider

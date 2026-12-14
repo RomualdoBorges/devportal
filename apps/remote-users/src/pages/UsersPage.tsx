@@ -26,7 +26,6 @@ import UsersFilters, {
 export default function UsersPage() {
   const { users } = useUsers();
 
-  // Acessa o estado de navegação do React Router.
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -36,19 +35,16 @@ export default function UsersPage() {
       ? location.state.registeredUserName
       : "";
 
-  // Estados da notificação de sucesso.
   const [notificationName] = useState(registeredUserName);
 
   const [notificationOpen, setNotificationOpen] = useState(
     Boolean(registeredUserName),
   );
 
-  // Estados dos filtros.
   const [search, setSearch] = useState("");
 
   const [status, setStatus] = useState<UserStatusFilter>("all");
 
-  // Estados da paginação.
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
 
@@ -82,9 +78,6 @@ export default function UsersPage() {
     location.hash,
   ]);
 
-  /**
-   * Fecha a notificação de sucesso.
-   */
   const handleCloseNotification = useCallback(() => {
     setNotificationOpen(false);
   }, []);
@@ -179,7 +172,6 @@ export default function UsersPage() {
         maxWidth: 1600,
         mx: "auto",
       }}>
-      {/* Cabeçalho da página */}
       <Box
         sx={{
           display: "flex",
@@ -215,7 +207,6 @@ export default function UsersPage() {
           </Typography>
         </Box>
 
-        {/* Acesso ao formulário de cadastro */}
         <Button
           component={Link}
           to="novo"
@@ -230,10 +221,8 @@ export default function UsersPage() {
         </Button>
       </Box>
 
-      {/* Indicadores gerais de usuários */}
       <UsersOverview />
 
-      {/* Listagem, filtros e paginação */}
       <Card
         component="section"
         aria-labelledby="users-table-title"
@@ -271,7 +260,6 @@ export default function UsersPage() {
             Consulte e filtre os usuários cadastrados no portal.
           </Typography>
 
-          {/* Filtros da listagem */}
           <UsersFilters
             search={search}
             status={status}
@@ -280,10 +268,8 @@ export default function UsersPage() {
             onClearFilters={handleClearFilters}
           />
 
-          {/* Registros da página atual */}
           <UsersTable users={paginatedUsers} />
 
-          {/* Controles de paginação */}
           <UsersPagination
             count={filteredUsers.length}
             page={currentPage}
@@ -294,7 +280,6 @@ export default function UsersPage() {
         </CardContent>
       </Card>
 
-      {/* Confirmação de cadastro */}
       <UserRegistrationSnackbar
         open={notificationOpen}
         userName={notificationName}

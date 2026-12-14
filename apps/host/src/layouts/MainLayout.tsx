@@ -7,9 +7,6 @@ import { useTheme } from "@mui/material/styles";
 import AppHeader from "../components/AppHeader";
 import AppSidebar, { SIDEBAR_WIDTH } from "../components/AppSidebar";
 
-/**
- * Propriedades do layout principal.
- */
 interface MainLayoutProps {
   children: ReactNode;
 }
@@ -28,13 +25,10 @@ export default function MainLayout({ children }: MainLayoutProps) {
 
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-  // Referência ao botão responsável pela abertura do menu.
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Controla o menu lateral no desktop.
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
-  // Controla a abertura do menu em dispositivos móveis.
   const [mobileOpen, setMobileOpen] = useState(false);
 
   /**
@@ -81,7 +75,6 @@ export default function MainLayout({ children }: MainLayoutProps) {
         minHeight: "100dvh",
         bgcolor: "background.default",
       }}>
-      {/* Menu lateral para desktop */}
       {!isMobile && (
         <Box
           sx={{
@@ -95,7 +88,6 @@ export default function MainLayout({ children }: MainLayoutProps) {
         </Box>
       )}
 
-      {/* Menu lateral para dispositivos móveis */}
       {isMobile && (
         <Drawer
           variant="temporary"
@@ -119,7 +111,6 @@ export default function MainLayout({ children }: MainLayoutProps) {
         </Drawer>
       )}
 
-      {/* Estrutura principal da aplicação */}
       <Box
         sx={{
           display: "flex",
@@ -134,7 +125,6 @@ export default function MainLayout({ children }: MainLayoutProps) {
           sidebarExpanded={isMobile ? mobileOpen : !sidebarCollapsed}
         />
 
-        {/* Área de conteúdo das páginas */}
         <Box
           component="main"
           sx={{

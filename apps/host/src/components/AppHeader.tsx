@@ -21,9 +21,6 @@ import { Link as RouterLink, useLocation } from "react-router-dom";
 
 import { navigationItems } from "../config/navigation";
 
-/**
- * Propriedades do cabeçalho principal.
- */
 interface AppHeaderProps {
   onToggleSidebar: () => void;
   menuButtonRef: RefObject<HTMLButtonElement | null>;
@@ -66,7 +63,6 @@ export default function AppHeader({
           minHeight: { xs: 64, md: 72 },
           gap: { xs: 1, md: 2 },
         }}>
-        {/* Controle do menu lateral */}
         <Tooltip title="Alternar menu lateral">
           <IconButton
             ref={menuButtonRef}
@@ -80,7 +76,6 @@ export default function AppHeader({
 
         <Divider orientation="vertical" flexItem sx={{ my: 2 }} />
 
-        {/* Navegação contextual */}
         <Breadcrumbs
           aria-label="Localização atual"
           separator={<NavigateNextRoundedIcon fontSize="small" />}

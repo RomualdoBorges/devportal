@@ -73,7 +73,6 @@ export default function AboutPortal() {
             pb: { xs: 3, md: 4 },
           },
         }}>
-        {/* Cabeçalho institucional */}
         <Box
           sx={{
             display: "flex",
@@ -114,7 +113,6 @@ export default function AboutPortal() {
           </Box>
         </Box>
 
-        {/* Apresentação da plataforma */}
         <Typography
           variant="body1"
           color="text.secondary"
@@ -128,7 +126,6 @@ export default function AboutPortal() {
           comprometer a experiência integrada do usuário.
         </Typography>
 
-        {/* Benefícios da arquitetura */}
         <Box
           sx={{
             display: "grid",
@@ -185,7 +182,6 @@ export default function AboutPortal() {
 
         <Divider sx={{ mb: 3 }} />
 
-        {/* Tecnologias utilizadas */}
         <Typography
           variant="subtitle1"
           component="h3"
@@ -220,7 +216,6 @@ export default function AboutPortal() {
 
         <Divider sx={{ mb: 2.5 }} />
 
-        {/* Identificação acadêmica */}
         <Box
           sx={{
             display: "flex",

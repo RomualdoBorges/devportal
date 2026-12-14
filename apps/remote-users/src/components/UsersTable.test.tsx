@@ -42,7 +42,6 @@ afterEach(() => {
   cleanup();
 });
 
-// Renderiza a tabela dentro de um ambiente de rotas.
 function renderTable(users: User[] = testUsers) {
   return render(
     <MemoryRouter initialEntries={["/usuarios"]}>

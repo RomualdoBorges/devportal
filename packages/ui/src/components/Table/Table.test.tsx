@@ -49,7 +49,7 @@ describe("Table compartilhado", () => {
     ).toBeInTheDocument();
   });
 
-  it("renderiza os dados recebidos", () => {
+  it("renderiza os nomes dos dois usuários recebidos", () => {
     render(
       <Table columns={columns} data={users} getRowKey={(user) => user.id} />,
     );

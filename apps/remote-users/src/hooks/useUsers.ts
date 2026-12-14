@@ -12,7 +12,6 @@ import { UsersContext } from "../contexts/UsersContext";
 export function useUsers() {
   const context = useContext(UsersContext);
 
-  // Impede a utilização do hook fora do Provider.
   if (!context) {
     throw new Error("useUsers deve ser utilizado dentro de UsersProvider");
   }
