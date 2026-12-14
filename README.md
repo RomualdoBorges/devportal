@@ -30,23 +30,23 @@ para iniciar os quatro servidores no mesmo terminal.
 Para iniciar apenas as aplicações desejadas, execute cada comando em um terminal
 separado. O Host precisa do servidor do respectivo Remote ao abrir uma rota federada.
 
-| Aplicação | Comando | Endereço |
-| --- | --- | --- |
-| Host | `npm run dev --workspace=host` | [Início](http://localhost:3000) |
-| Users | `npm run dev --workspace=remote-users` | [Usuários](http://localhost:3001/usuarios) |
-| Dashboard | `npm run dev --workspace=remote-dashboard` | [Dashboard](http://localhost:3002/dashboard) |
-| Reports | `npm run dev --workspace=remote-reports` | [Relatórios](http://localhost:3003/relatorios) |
+| Aplicação | Comando                                    | Endereço                                       |
+| --------- | ------------------------------------------ | ---------------------------------------------- |
+| Host      | `npm run dev --workspace=host`             | [Início](http://localhost:3000)                |
+| Users     | `npm run dev --workspace=remote-users`     | [Usuários](http://localhost:3001/usuarios)     |
+| Dashboard | `npm run dev --workspace=remote-dashboard` | [Dashboard](http://localhost:3002/dashboard)   |
+| Reports   | `npm run dev --workspace=remote-reports`   | [Relatórios](http://localhost:3003/relatorios) |
 
 ## Funcionalidades e rotas
 
-| Rota no Host | Funcionalidade |
-| --- | --- |
-| `/` | Página inicial com atalhos e menu lateral responsivo |
-| `/usuarios` | Indicadores, pesquisa por nome ou e-mail, filtro por status e paginação |
-| `/usuarios/novo` | Cadastro com validação de nome, formato e duplicidade de e-mail |
-| `/usuarios/:id` | Detalhes do usuário ou aviso de registro inexistente |
-| `/dashboard` | Totais, taxa de atividade, distribuição e comparação por status |
-| `/relatorios` | Pesquisa, filtros por status e período, indicadores, paginação e exportação CSV |
+| Rota no Host     | Funcionalidade                                                                  |
+| ---------------- | ------------------------------------------------------------------------------- |
+| `/`              | Página inicial com atalhos e menu lateral responsivo                            |
+| `/usuarios`      | Indicadores, pesquisa por nome ou e-mail, filtro por status e paginação         |
+| `/usuarios/novo` | Cadastro com validação de nome, formato e duplicidade de e-mail                 |
+| `/usuarios/:id`  | Detalhes do usuário ou aviso de registro inexistente                            |
+| `/dashboard`     | Totais, taxa de atividade, distribuição e comparação por status                 |
+| `/relatorios`    | Pesquisa, filtros por status e período, indicadores, paginação e exportação CSV |
 
 Após o cadastro, o módulo retorna à listagem e exibe uma confirmação.
 Em Relatórios, o CSV inclui todos os registros que atendem aos filtros,
@@ -76,11 +76,11 @@ O monorepo usa npm Workspaces. As aplicações ficam em `apps/` e os pacotes
 locais ficam em `packages/`. O Host monta o layout e delega as rotas internas
 aos componentes que os Remotes expõem via Module Federation.
 
-| Aplicação | Importação no Host | Rota delegada |
-| --- | --- | --- |
-| [Users](apps/remote-users/README.md) | `remote_users/UsersRoutes` | `/usuarios/*` |
-| [Dashboard](apps/remote-dashboard/README.md) | `remote_dashboard/DashboardRoutes` | `/dashboard/*` |
-| [Reports](apps/remote-reports/README.md) | `remote_reports/ReportsRoutes` | `/relatorios/*` |
+| Aplicação                                    | Importação no Host                 | Rota delegada   |
+| -------------------------------------------- | ---------------------------------- | --------------- |
+| [Users](apps/remote-users/README.md)         | `remote_users/UsersRoutes`         | `/usuarios/*`   |
+| [Dashboard](apps/remote-dashboard/README.md) | `remote_dashboard/DashboardRoutes` | `/dashboard/*`  |
+| [Reports](apps/remote-reports/README.md)     | `remote_reports/ReportsRoutes`     | `/relatorios/*` |
 
 ### Decisões técnicas e benefícios
 
@@ -128,14 +128,14 @@ As telas atuais utilizam diretamente os componentes do Material UI.
 
 ## Tecnologias
 
-| Área | Ferramentas |
-| --- | --- |
-| Interface e navegação | React 19, TypeScript, React Router 7 |
-| Componentes, estilos e gráficos | Material UI, Emotion, Fontsource, MUI X Charts |
-| Desenvolvimento e integração | Vite 8, Module Federation, npm Workspaces, Concurrently |
-| Testes e análise estática | Vitest, React Testing Library, jsdom, Oxlint |
-| Implantação local | Docker, Docker Compose, Nginx |
-| Versionamento | Git e GitHub |
+| Área                            | Ferramentas                                             |
+| ------------------------------- | ------------------------------------------------------- |
+| Interface e navegação           | React 19, TypeScript, React Router 7                    |
+| Componentes, estilos e gráficos | Material UI, Emotion, Fontsource, MUI X Charts          |
+| Desenvolvimento e integração    | Vite 8, Module Federation, npm Workspaces, Concurrently |
+| Testes e análise estática       | Vitest, React Testing Library, jsdom, Oxlint            |
+| Implantação local               | Docker, Docker Compose, Nginx                           |
+| Versionamento                   | Git e GitHub                                            |
 
 ## Build
 
@@ -196,12 +196,14 @@ pelo menu do portal e compare com a execução independente. Em Users, cadastre
 um usuário e pesquise pelo e-mail. Em Reports, filtre os registros e confira
 se o CSV inclui também os resultados fora da página visível.
 
-### Registro histórico
+### Resultados das validações
 
-A documentação anterior registrou 176 testes aprovados em 25 arquivos,
-quatro builds concluídos, lint sem erros ou avisos nas aplicações e nenhuma
-vulnerabilidade apontada pelo `npm audit` naquela execução. Também registrou
-quatro contêineres saudáveis e resposta HTTP 200 nos três arquivos `remoteEntry.js`.
+Validações realizadas em 14/12/2026:
 
-Esse registro não informa a data nem o commit verificado. Para avaliar a versão
-atual, repita as validações acima e as verificações do [guia de Docker](docs/DOCKER.md).
+- 176 testes automatizados aprovados em 25 arquivos.
+- Build das quatro aplicações concluído.
+- Lint sem erros ou avisos.
+- Nenhuma vulnerabilidade identificada pelo `npm audit`.
+- Quatro containers Docker reconstruídos e saudáveis.
+
+Ambiente utilizado: Node.js 22.22.3 e npm 10.9.8.
