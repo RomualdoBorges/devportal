@@ -5,9 +5,6 @@ import AssessmentRoundedIcon from "@mui/icons-material/AssessmentRounded";
 
 import type { SvgIconComponent } from "@mui/icons-material";
 
-/**
- * Define a estrutura dos itens de navegação.
- */
 export interface NavigationItem {
   label: string;
   path: string;

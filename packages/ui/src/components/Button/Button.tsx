@@ -1,7 +1,6 @@
 import type { ButtonHTMLAttributes } from "react";
 import "./Button.css";
 
-// Propriedades específicas do nosso componente.
 type ButtonVariant = "primary" | "secondary" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 

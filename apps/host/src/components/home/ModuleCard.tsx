@@ -12,9 +12,6 @@ import type { SvgIconComponent } from "@mui/icons-material";
 
 import { Link as RouterLink } from "react-router-dom";
 
-/**
- * Propriedades do cartão de acesso aos módulos.
- */
 interface ModuleCardProps {
   title: string;
   description: string;
@@ -88,7 +85,6 @@ export default function ModuleCard({
               pb: 3,
             },
           }}>
-          {/* Ícone representativo do módulo */}
           <Box
             sx={{
               width: 56,
@@ -103,7 +99,6 @@ export default function ModuleCard({
             <Icon sx={{ fontSize: 28 }} />
           </Box>
 
-          {/* Nome do módulo */}
           <Typography
             variant="h6"
             component="h3"
@@ -114,7 +109,6 @@ export default function ModuleCard({
             {title}
           </Typography>
 
-          {/* Descrição das funcionalidades */}
           <Typography
             variant="body2"
             color="text.secondary"
@@ -125,7 +119,6 @@ export default function ModuleCard({
             {description}
           </Typography>
 
-          {/* Indicador visual de navegação */}
           <Box
             sx={{
               display: "flex",

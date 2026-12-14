@@ -14,9 +14,6 @@ import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded";
 
 import { Logo } from "@devportal/ui";
 
-/**
- * Propriedades do layout independente.
- */
 interface StandaloneLayoutProps {
   children: ReactNode;
 }
@@ -37,7 +34,6 @@ export default function StandaloneLayout({ children }: StandaloneLayoutProps) {
         flexDirection: "column",
         bgcolor: "background.default",
       }}>
-      {/* Cabeçalho principal */}
       <AppBar
         position="static"
         elevation={0}
@@ -59,10 +55,8 @@ export default function StandaloneLayout({ children }: StandaloneLayoutProps) {
               alignItems: "center",
               gap: 2,
             }}>
-            {/* Identidade visual compartilhada */}
             <Logo variant="dark" showSubtitle={false} size={40} />
 
-            {/* Identificação do modo de execução */}
             <Chip
               label="Modo independente"
               size="small"
@@ -100,7 +94,6 @@ export default function StandaloneLayout({ children }: StandaloneLayoutProps) {
         </Container>
       </AppBar>
 
-      {/* Identificação do microfrontend */}
       <Box
         sx={{
           bgcolor: "background.paper",
@@ -153,7 +146,6 @@ export default function StandaloneLayout({ children }: StandaloneLayoutProps) {
         </Container>
       </Box>
 
-      {/* Conteúdo das rotas internas */}
       <Container
         component="main"
         maxWidth="xl"
@@ -168,7 +160,6 @@ export default function StandaloneLayout({ children }: StandaloneLayoutProps) {
         {children}
       </Container>
 
-      {/* Rodapé institucional */}
       <Box
         component="footer"
         sx={{

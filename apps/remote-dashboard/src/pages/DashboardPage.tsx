@@ -13,9 +13,6 @@ import { UsersDistribution } from "../components/UsersDistribution";
 import { UsersComparison } from "../components/UsersComparison";
 import { mockUsers } from "../mocks/users";
 
-/**
- * Página principal de indicadores do DevPortal.
- */
 export default function DashboardPage() {
   const metrics = useMemo(() => {
     const total = mockUsers.length;
@@ -57,7 +54,6 @@ export default function DashboardPage() {
 
       <DashboardBanner />
 
-      {/* Indicadores principais */}
       <Box
         component="section"
         aria-label="Indicadores de usuários"
@@ -107,7 +103,6 @@ export default function DashboardPage() {
         />
       </Box>
 
-      {/* Gráficos de distribuição e comparação */}
       <Box
         component="section"
         aria-label="Gráficos de usuários"

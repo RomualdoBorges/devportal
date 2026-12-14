@@ -1,8 +1,5 @@
 import { Alert, AlertTitle, Snackbar } from "@mui/material";
 
-/**
- * Propriedades da notificação de cadastro.
- */
 interface UserRegistrationSnackbarProps {
   open: boolean;
   userName: string;

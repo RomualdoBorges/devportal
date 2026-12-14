@@ -12,7 +12,6 @@ import UserDetailsPage from "./UserDetailsPage";
 import UsersPage from "./UsersPage";
 import NewUserPage from "./NewUserPage";
 
-// Remove os componentes renderizados após cada teste.
 afterEach(() => {
   cleanup();
 });
@@ -40,7 +39,6 @@ function renderUserDetailsPage(id: string) {
 }
 
 describe("UserDetailsPage", () => {
-  // Testes das informações cadastrais.
 
   it("deve exibir os dados de um usuário existente", () => {
     renderUserDetailsPage("1");
@@ -150,8 +148,6 @@ describe("UserDetailsPage", () => {
     expect(screen.queryByText("Ana Silva")).not.toBeInTheDocument();
   });
 
-  // Testes do estado de usuário não encontrado.
-
   it("deve informar quando o usuário não existe", () => {
     renderUserDetailsPage("999");
 
@@ -190,8 +186,6 @@ describe("UserDetailsPage", () => {
 
     expect(screen.getByText("404")).toBeInTheDocument();
   });
-
-  // Testes de navegação.
 
   it("deve retornar à listagem ao clicar em voltar", () => {
     renderUserDetailsPage("1");
@@ -241,8 +235,6 @@ describe("UserDetailsPage", () => {
     ).toBeInTheDocument();
   });
 
-  // Teste de integração com o estado compartilhado.
-
   it("deve consultar um usuário cadastrado durante a sessão", () => {
     renderUserDetailsPage("novo");
 
@@ -274,7 +266,6 @@ describe("UserDetailsPage", () => {
       }),
     );
 
-    // Confirma que o cadastro retornou à listagem.
     expect(
       screen.getByRole("heading", {
         name: "Gerenciamento de Usuários",

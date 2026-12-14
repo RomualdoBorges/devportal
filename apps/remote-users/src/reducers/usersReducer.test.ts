@@ -25,11 +25,9 @@ describe("usersReducer", () => {
       payload: newUser,
     });
 
-    // Verifica se o novo usuário foi adicionado.
     expect(newState).toHaveLength(2);
     expect(newState[1]).toEqual(newUser);
 
-    // Garante que o estado original não foi modificado.
     expect(initialState).toHaveLength(1);
   });
 
@@ -61,11 +59,10 @@ describe("usersReducer", () => {
       payload: newUser,
     });
 
-    // Confirma que os usuários anteriores foram preservados.
     expect(newState).toEqual([...initialState, newUser]);
   });
 
-  it("não deve modificar a referência do estado original", () => {
+  it("deve retornar um novo array sem alterar o estado original", () => {
     const initialState: User[] = [
       {
         id: 1,
@@ -87,10 +84,8 @@ describe("usersReducer", () => {
       payload: newUser,
     });
 
-    // O reducer deve produzir um novo array.
     expect(newState).not.toBe(initialState);
 
-    // O array original deve permanecer inalterado.
     expect(initialState).toEqual([
       {
         id: 1,
@@ -118,7 +113,6 @@ describe("usersReducer", () => {
 
     const newState = usersReducer(initialState, unknownAction);
 
-    // A referência deve ser preservada.
     expect(newState).toBe(initialState);
   });
 });

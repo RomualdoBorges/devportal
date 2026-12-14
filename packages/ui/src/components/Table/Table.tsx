@@ -13,9 +13,6 @@ export interface TableColumn<T> {
   render: (item: T) => ReactNode;
 }
 
-/**
- * Propriedades da tabela genérica.
- */
 export interface TableProps<T> {
   columns: TableColumn<T>[];
   data: T[];

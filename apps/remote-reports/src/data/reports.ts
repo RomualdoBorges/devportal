@@ -1,13 +1,7 @@
 import { getMockUsers } from "@devportal/mocks";
 
-/**
- * Status apresentados nos relatórios.
- */
 export type UserStatus = "Ativo" | "Inativo";
 
-/**
- * Estrutura de um registro do relatório.
- */
 export interface UserReport {
   id: number;
   name: string;

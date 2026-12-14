@@ -67,7 +67,6 @@ describe("UsersContext", () => {
 
     expect(screen.getByText("Usuário Teste")).toBeTruthy();
 
-    // Confirma que o status informado foi armazenado.
     expect(screen.getByTestId("user-status-99").textContent).toBe("active");
   });
 

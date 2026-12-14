@@ -54,7 +54,6 @@ export default function HomePage() {
         maxWidth: 1600,
         mx: "auto",
       }}>
-      {/* Cabeçalho da página */}
       <Box>
         <Typography
           variant="h4"
@@ -76,13 +75,10 @@ export default function HomePage() {
         </Typography>
       </Box>
 
-      {/* Banner de boas-vindas */}
       <WelcomeBanner onExploreModules={handleExploreModules} />
 
-      {/* Acesso aos microfrontends */}
       <QuickAccess />
 
-      {/* Informações institucionais */}
       <AboutPortal />
     </Box>
   );

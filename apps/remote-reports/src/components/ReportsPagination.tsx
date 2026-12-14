@@ -8,9 +8,6 @@ interface ReportsPaginationProps {
   onRowsPerPageChange: (rowsPerPage: number) => void;
 }
 
-/**
- * Paginação dos registros apresentados na tabela.
- */
 export function ReportsPagination({
   count,
   page,

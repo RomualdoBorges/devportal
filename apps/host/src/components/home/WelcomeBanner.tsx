@@ -4,9 +4,6 @@ import ArrowDownwardRoundedIcon from "@mui/icons-material/ArrowDownwardRounded";
 
 import welcomeIllustration from "../../assets/welcome-illustration.svg";
 
-/**
- * Propriedades do banner de boas-vindas.
- */
 interface WelcomeBannerProps {
   onExploreModules: () => void;
 }
@@ -44,7 +41,6 @@ export default function WelcomeBanner({
           alignItems: "center",
           justifyContent: "space-between",
         }}>
-        {/* Conteúdo textual do banner */}
         <Box
           sx={{
             flex: 1,
@@ -91,7 +87,6 @@ export default function WelcomeBanner({
             decisões. Tudo em uma única plataforma.
           </Typography>
 
-          {/* Atalho para os módulos disponíveis */}
           <Button
             variant="contained"
             size="large"
@@ -114,7 +109,6 @@ export default function WelcomeBanner({
           </Button>
         </Box>
 
-        {/* Ilustração responsiva */}
         <Box
           sx={{
             flexShrink: 0,

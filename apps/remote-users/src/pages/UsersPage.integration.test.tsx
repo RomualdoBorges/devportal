@@ -75,7 +75,6 @@ afterEach(() => {
   cleanup();
 });
 
-// Renderiza a página com o contexto real de usuários.
 function renderUsersPage() {
   return render(
     <MemoryRouter initialEntries={["/usuarios"]}>
@@ -88,14 +87,12 @@ function renderUsersPage() {
   );
 }
 
-// Retorna a tabela de usuários.
 function getUsersTable() {
   return screen.getByRole("table", {
     name: "Tabela de usuários",
   });
 }
 
-// Atualiza o campo de pesquisa.
 function searchUsers(value: string) {
   fireEvent.change(
     screen.getByRole("searchbox", {
@@ -107,7 +104,6 @@ function searchUsers(value: string) {
   );
 }
 
-// Seleciona um filtro de status.
 function selectStatus(label: "Todos os status" | "Ativos" | "Inativos") {
   fireEvent.mouseDown(
     screen.getByRole("combobox", {
@@ -122,7 +118,6 @@ function selectStatus(label: "Todos os status" | "Ativos" | "Inativos") {
   );
 }
 
-// Avança para a próxima página.
 function nextPage() {
   fireEvent.click(
     screen.getByRole("button", {
@@ -131,7 +126,6 @@ function nextPage() {
   );
 }
 
-// Altera a quantidade de registros por página.
 function changeRowsPerPage(value: number) {
   const pagination = screen
     .getByText("Linhas por página:")

@@ -69,7 +69,6 @@ export default function QuickAccess() {
       sx={{
         scrollMarginTop: "96px",
       }}>
-      {/* Cabeçalho da seção */}
       <Box sx={{ mb: 3 }}>
         <Typography
           id="quick-access-title"
@@ -89,7 +88,6 @@ export default function QuickAccess() {
         </Typography>
       </Box>
 
-      {/* Grid responsivo dos módulos */}
       <Box
         sx={{
           display: "grid",
