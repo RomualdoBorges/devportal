@@ -3,24 +3,27 @@ import { useCallback, useMemo, useReducer, type ReactNode } from "react";
 import { UsersContext, type UsersContextType } from "./UsersContext";
 
 import { mockUsers, type User } from "../mocks/users";
+
 import { usersReducer } from "../reducers/usersReducer";
 
-/**
- * Propriedades do Provider de usuários.
- */
 interface UsersProviderProps {
   children: ReactNode;
 }
 
 /**
- * Componente responsável por centralizar
- * e disponibilizar o estado dos usuários.
+ * Centraliza e disponibiliza o estado dos usuários.
  */
 export function UsersProvider({ children }: UsersProviderProps) {
-  // Inicializa o reducer com os usuários simulados.
-  const [users, dispatch] = useReducer(usersReducer, mockUsers);
+  /**
+   * Inicializa cada instância do Provider
+   * com uma cópia independente dos dados.
+   */
+  const [users, dispatch] = useReducer(
+    usersReducer,
+    mockUsers,
+    (initialUsers) => initialUsers.map((user) => ({ ...user })),
+  );
 
-  // Memoriza a função de cadastro entre renderizações.
   const addUser = useCallback((user: User) => {
     dispatch({
       type: "ADD_USER",
@@ -28,8 +31,6 @@ export function UsersProvider({ children }: UsersProviderProps) {
     });
   }, []);
 
-  // Mantém a referência do valor do contexto
-  // enquanto suas dependências não forem alteradas.
   const value = useMemo<UsersContextType>(
     () => ({
       users,

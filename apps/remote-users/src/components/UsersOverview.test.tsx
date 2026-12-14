@@ -36,8 +36,8 @@ function TestComponent() {
         onClick={() =>
           addUser({
             id: 100,
-            name: "Pedro Santos",
-            email: "pedro@devportal.com",
+            name: "Lucas Almeida",
+            email: "lucas@devportal.com",
             status: "inactive",
           })
         }>
@@ -78,19 +78,19 @@ describe("UsersOverview", () => {
   it("deve exibir o total de usuários cadastrados", () => {
     renderOverview();
 
-    expectIndicator("Total de usuários", 3);
+    expectIndicator("Total de usuários", 8);
   });
 
   it("deve exibir a quantidade de usuários ativos", () => {
     renderOverview();
 
-    expectIndicator("Usuários ativos", 2);
+    expectIndicator("Usuários ativos", 6);
   });
 
   it("deve exibir a quantidade de usuários inativos", () => {
     renderOverview();
 
-    expectIndicator("Usuários inativos", 1);
+    expectIndicator("Usuários inativos", 2);
   });
 
   it("deve atualizar os indicadores ao adicionar um usuário ativo", () => {
@@ -102,9 +102,9 @@ describe("UsersOverview", () => {
       }),
     );
 
-    expectIndicator("Total de usuários", 4);
-    expectIndicator("Usuários ativos", 3);
-    expectIndicator("Usuários inativos", 1);
+    expectIndicator("Total de usuários", 9);
+    expectIndicator("Usuários ativos", 7);
+    expectIndicator("Usuários inativos", 2);
   });
 
   it("deve atualizar os indicadores ao adicionar um usuário inativo", () => {
@@ -116,8 +116,8 @@ describe("UsersOverview", () => {
       }),
     );
 
-    expectIndicator("Total de usuários", 4);
-    expectIndicator("Usuários ativos", 2);
-    expectIndicator("Usuários inativos", 2);
+    expectIndicator("Total de usuários", 9);
+    expectIndicator("Usuários ativos", 6);
+    expectIndicator("Usuários inativos", 3);
   });
 });

@@ -49,11 +49,11 @@ describe("DashboardRoutes", () => {
       name: "Taxa de atividade",
     });
 
-    expect(within(totalCard).getByText("4")).toBeInTheDocument();
+    expect(within(totalCard).getByText("8")).toBeInTheDocument();
 
-    expect(within(activeCard).getByText("3")).toBeInTheDocument();
+    expect(within(activeCard).getByText("6")).toBeInTheDocument();
 
-    expect(within(inactiveCard).getByText("1")).toBeInTheDocument();
+    expect(within(inactiveCard).getByText("2")).toBeInTheDocument();
 
     expect(within(activityCard).getByText("75.00%")).toBeInTheDocument();
   });

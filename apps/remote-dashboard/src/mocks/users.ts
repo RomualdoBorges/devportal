@@ -1,5 +1,7 @@
+import { getMockUsers } from "@devportal/mocks";
+
 /**
- * Dados simulados utilizados nos indicadores.
+ * Estrutura utilizada nos indicadores do Dashboard.
  */
 export interface DashboardUser {
   id: number;
@@ -7,9 +9,11 @@ export interface DashboardUser {
   active: boolean;
 }
 
-export const mockUsers: DashboardUser[] = [
-  { id: 1, name: "Ana Silva", active: true },
-  { id: 2, name: "Carlos Souza", active: true },
-  { id: 3, name: "Mariana Costa", active: false },
-  { id: 4, name: "Pedro Santos", active: true },
-];
+/**
+ * Adapta a base compartilhada para os indicadores.
+ */
+export const mockUsers: DashboardUser[] = getMockUsers().map((user) => ({
+  id: user.id,
+  name: user.name,
+  active: user.status === "active",
+}));

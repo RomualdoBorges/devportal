@@ -281,6 +281,16 @@ describe("UserDetailsPage", () => {
       }),
     ).toBeInTheDocument();
 
+    // Localiza o usuário independentemente da paginação.
+    fireEvent.change(
+      screen.getByRole("searchbox", {
+        name: "Buscar usuários",
+      }),
+      {
+        target: { value: "joao@devportal.com" },
+      },
+    );
+
     // Acessa os detalhes do usuário recém-cadastrado.
     fireEvent.click(
       screen.getByRole("link", {

@@ -69,6 +69,21 @@ function submitForm() {
   );
 }
 
+
+/**
+ * Localiza o usuário cadastrado independentemente da paginação.
+ */
+function searchRegisteredUser() {
+  fireEvent.change(
+    screen.getByRole("searchbox", {
+      name: "Buscar usuários",
+    }),
+    {
+      target: { value: "joao@devportal.com" },
+    },
+  );
+}
+
 describe("NewUserPage", () => {
   // Testes de funcionamento básico.
 
@@ -107,6 +122,8 @@ describe("NewUserPage", () => {
 
     submitForm();
 
+    searchRegisteredUser();
+
     expect(screen.getByText("João Oliveira")).toBeInTheDocument();
 
     expect(screen.getByText("joao@devportal.com")).toBeInTheDocument();
@@ -115,7 +132,7 @@ describe("NewUserPage", () => {
   it("deve retornar à listagem após cadastrar", () => {
     renderNewUserPage();
 
-    fillForm("Pedro Santos", "pedro@devportal.com");
+    fillForm("Lucas Almeida", "lucas@devportal.com");
 
     submitForm();
 
@@ -259,6 +276,8 @@ describe("NewUserPage", () => {
 
     submitForm();
 
+    searchRegisteredUser();
+
     const userLink = screen.getByRole("link", {
       name: "João Oliveira",
     });
@@ -337,6 +356,8 @@ describe("NewUserPage", () => {
     });
 
     // O usuário deve continuar cadastrado.
+    searchRegisteredUser();
+
     expect(screen.getByText("João Oliveira")).toBeInTheDocument();
   });
 
