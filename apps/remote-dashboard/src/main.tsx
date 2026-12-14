@@ -1,23 +1,22 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import { DevPortalThemeProvider } from "@devportal/ui";
 
 import App from "./App";
 import "./index.css";
 
 /**
- * O BrowserRouter é criado somente quando
- * o Dashboard é executado independentemente.
- *
- * O basename mantém suas rotas sob /dashboard.
- *
- * Quando o Host carrega DashboardRoutes via
- * Module Federation, utiliza seu próprio Router.
+ * Configuração exclusiva da execução independente.
+ * Quando integrado, o Dashboard utiliza o tema
+ * e o roteador disponibilizados pelo Host.
  */
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <BrowserRouter basename="/dashboard">
-      <App />
-    </BrowserRouter>
+    <DevPortalThemeProvider>
+      <BrowserRouter basename="/dashboard">
+        <App />
+      </BrowserRouter>
+    </DevPortalThemeProvider>
   </React.StrictMode>,
 );
