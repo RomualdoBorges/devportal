@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 
-import { UsersProvider } from "./contexts/UsersContext";
+import { UsersProvider } from "./contexts/UsersProvider";
 import UsersPage from "./pages/UsersPage";
 import NewUserPage from "./pages/NewUserPage";
 import UserDetailsPage from "./pages/UserDetailsPage";

@@ -1,36 +1,44 @@
 /**
+ * Define os possíveis status de um usuário.
+ */
+export type UserStatus = "active" | "inactive";
+
+/**
  * Representa um usuário do portal.
  *
- * O tipo será reutilizado pelas páginas de listagem,
- * cadastro e detalhes para manter consistência.
+ * O tipo é compartilhado pelas páginas de listagem,
+ * cadastro e detalhes do microfrontend.
  */
 export interface User {
   id: number;
   name: string;
   email: string;
+  status: UserStatus;
 }
 
 /**
  * Dados simulados utilizados pelo Remote Users.
  *
- * Nesta etapa não existe comunicação com uma API.
- * Posteriormente, poderemos adicionar gerenciamento
- * de estado sem alterar o contrato dos usuários.
+ * Os usuários são mantidos no estado compartilhado,
+ * sem comunicação com uma API externa.
  */
 export const mockUsers: User[] = [
   {
     id: 1,
     name: "Ana Silva",
     email: "ana@devportal.com",
+    status: "active",
   },
   {
     id: 2,
     name: "Carlos Souza",
     email: "carlos@devportal.com",
+    status: "active",
   },
   {
     id: 3,
     name: "Mariana Costa",
     email: "mariana@devportal.com",
+    status: "inactive",
   },
 ];

@@ -1,0 +1,105 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="480"
+  height="320"
+  viewBox="0 0 480 320"
+  role="img"
+  aria-labelledby="title description"
+>
+  <title id="title">Plataforma DevPortal</title>
+
+  <desc id="description">
+    Ilustração de um painel de gestão com indicadores,
+    gráficos e gerenciamento de usuários.
+  </desc>
+
+  <!-- Elementos decorativos do fundo -->
+  <circle cx="240" cy="160" r="150" fill="#3B82F6" opacity=".5"/>
+  <circle cx="240" cy="160" r="120" fill="#60A5FA" opacity=".25"/>
+
+  <circle cx="64" cy="72" r="5" fill="#93C5FD"/>
+  <circle cx="421" cy="246" r="7" fill="#93C5FD"/>
+
+  <!-- Estrutura do monitor -->
+  <rect x="78" y="48" width="324" height="212" rx="16" fill="#BFDBFE"/>
+  <rect x="86" y="56" width="308" height="196" rx="10" fill="#FFFFFF"/>
+
+  <!-- Barra superior da aplicação -->
+  <rect x="86" y="56" width="308" height="28" rx="8" fill="#DBEAFE"/>
+
+  <circle cx="100" cy="70" r="4" fill="#60A5FA"/>
+  <circle cx="112" cy="70" r="4" fill="#60A5FA"/>
+  <circle cx="124" cy="70" r="4" fill="#60A5FA"/>
+
+  <!-- Menu lateral -->
+  <rect x="96" y="94" width="65" height="148" rx="6" fill="#EFF6FF"/>
+
+  <rect x="104" y="104" width="49" height="17" rx="4" fill="#2563EB"/>
+
+  <rect x="106" y="135" width="44" height="7" rx="3" fill="#93C5FD"/>
+  <rect x="106" y="154" width="44" height="7" rx="3" fill="#93C5FD"/>
+  <rect x="106" y="173" width="44" height="7" rx="3" fill="#93C5FD"/>
+  <rect x="106" y="192" width="44" height="7" rx="3" fill="#93C5FD"/>
+
+  <!-- Indicador azul -->
+  <rect x="172" y="94" width="64" height="50" rx="7" fill="#DBEAFE"/>
+  <rect x="181" y="104" width="31" height="6" rx="3" fill="#60A5FA"/>
+  <rect x="181" y="119" width="44" height="12" rx="3" fill="#2563EB"/>
+
+  <!-- Indicador verde -->
+  <rect x="244" y="94" width="64" height="50" rx="7" fill="#D1FAE5"/>
+  <rect x="253" y="104" width="31" height="6" rx="3" fill="#34D399"/>
+  <rect x="253" y="119" width="44" height="12" rx="3" fill="#059669"/>
+
+  <!-- Indicador roxo -->
+  <rect x="316" y="94" width="64" height="50" rx="7" fill="#EDE9FE"/>
+  <rect x="325" y="104" width="31" height="6" rx="3" fill="#A78BFA"/>
+  <rect x="325" y="119" width="44" height="12" rx="3" fill="#7C3AED"/>
+
+  <!-- Área do gráfico -->
+  <rect x="172" y="154" width="208" height="88" rx="7" fill="#F1F5F9"/>
+
+  <!-- Linhas de referência -->
+  <g stroke="#CBD5E1" stroke-dasharray="4 4">
+    <path d="M182 174 H370"/>
+    <path d="M182 194 H370"/>
+    <path d="M182 214 H370"/>
+    <path d="M182 234 H370"/>
+  </g>
+
+  <!-- Barras do gráfico -->
+  <rect x="186" y="206" width="17" height="28" rx="3" fill="#2563EB"/>
+  <rect x="212" y="192" width="17" height="42" rx="3" fill="#60A5FA"/>
+  <rect x="238" y="199" width="17" height="35" rx="3" fill="#2563EB"/>
+  <rect x="264" y="177" width="17" height="57" rx="3" fill="#60A5FA"/>
+  <rect x="290" y="188" width="17" height="46" rx="3" fill="#2563EB"/>
+  <rect x="316" y="169" width="17" height="65" rx="3" fill="#60A5FA"/>
+  <rect x="342" y="162" width="17" height="72" rx="3" fill="#2563EB"/>
+
+  <!-- Suporte do monitor -->
+  <path d="M215 260 H265 L276 287 H204 Z" fill="#BFDBFE"/>
+
+  <rect x="187" y="287" width="106" height="9" rx="4" fill="#DBEAFE"/>
+
+  <!-- Símbolo de sucesso -->
+  <circle cx="398" cy="53" r="28" fill="#10B981"/>
+
+  <path
+    d="M385 53 L394 62 L411 44"
+    stroke="#FFFFFF"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+
+  <!-- Cartão flutuante de usuário -->
+  <rect x="35" y="187" width="79" height="53" rx="10" fill="#FFFFFF"/>
+
+  <circle cx="57" cy="208" r="9" fill="#BFDBFE"/>
+
+  <path d="M44 228 Q57 211 70 228" fill="#2563EB"/>
+
+  <rect x="77" y="202" width="26" height="5" rx="2" fill="#93C5FD"/>
+  <rect x="77" y="214" width="20" height="5" rx="2" fill="#CBD5E1"/>
+</svg>

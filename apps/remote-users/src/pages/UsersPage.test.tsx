@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { UsersProvider } from "../contexts/UsersContext";
+import { UsersProvider } from "../contexts/UsersProvider";
 import UsersPage from "./UsersPage";
 
 // Remove os componentes renderizados após cada teste.
