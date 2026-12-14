@@ -4,11 +4,19 @@
   "private": true,
   "description": "DevPortal - Microfrontends FIAP Fase 2",
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "packages/*"
   ],
   "scripts": {
     "dev": "npm run dev --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present",
+    "dev:all": "concurrently -k -n HOST,USERS,DASHBOARD,REPORTS \"npm run dev --workspace=host\" \"npm run dev --workspace=remote-users\" \"npm run dev --workspace=remote-dashboard\" \"npm run dev --workspace=remote-reports\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }

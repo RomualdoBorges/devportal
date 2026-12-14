@@ -1,62 +1,73 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
+import { loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import { federation } from "@module-federation/vite";
 
 /**
  * Configuração do microfrontend de Usuários.
  *
- * O Remote disponibiliza componentes que podem ser
- * consumidos por outras aplicações de forma independente.
+ * Suporta execução independente e integração
+ * com o Host através do Module Federation.
  */
-export default defineConfig({
-  plugins: [
-    react(),
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "VITE_");
 
-    federation({
-      name: "remote_users",
+  const remoteUrl = env.VITE_REMOTE_USERS_URL || "http://localhost:3001";
 
-      filename: "remoteEntry.js",
+  return {
+    // Endereço público dos recursos em produção.
+    base: mode === "production" ? `${remoteUrl}/` : "/",
 
-      // Componentes disponibilizados para o Host.
-      exposes: {
-        "./UsersPage": "./src/pages/UsersPage.tsx",
-      },
+    test: {
+      environment: "jsdom",
+      globals: false,
+    },
 
-      /**
-       * Desabilita temporariamente a geração automática
-       * de declarações TypeScript federadas.
-       *
-       * A validação dos tipos da aplicação continua
-       * sendo executada pelo comando tsc -b.
-       */
-      dts: false,
+    plugins: [
+      react(),
 
-      // Compartilhamento das dependências React.
-      shared: {
-        react: {
-          singleton: true,
+      federation({
+        name: "remote_users",
+
+        filename: "remoteEntry.js",
+
+        exposes: {
+          "./UsersRoutes": "./src/UsersRoutes.tsx",
         },
-        "react-dom": {
-          singleton: true,
+
+        dts: false,
+
+        // Dependências compartilhadas em runtime.
+        shared: {
+          react: { singleton: true },
+          "react-dom": { singleton: true },
+          "react-router": { singleton: true },
+          "react-router-dom": { singleton: true },
+
+          "@mui/material": { singleton: true },
+          "@mui/system": { singleton: true },
+
+          "@emotion/react": { singleton: true },
+          "@emotion/styled": { singleton: true },
         },
-      },
-    }),
-  ],
+      }),
+    ],
 
-  server: {
-    port: 3001,
-    strictPort: true,
-    host: "0.0.0.0",
-    origin: "http://localhost:3001",
-  },
+    server: {
+      port: 3001,
+      strictPort: true,
+      host: "0.0.0.0",
+      origin: remoteUrl,
+    },
 
-  preview: {
-    port: 3001,
-    strictPort: true,
-    host: "0.0.0.0",
-  },
+    preview: {
+      port: 3001,
+      strictPort: true,
+      host: "0.0.0.0",
+    },
 
-  build: {
-    target: "esnext",
-  },
+    build: {
+      target: "esnext",
+    },
+  };
 });
